@@ -2,18 +2,21 @@ import { useState } from 'react';
 import { BuildEditor } from '@/features/editor';
 import { OverlayView } from '@/features/overlay';
 import { SettingsPanel } from '@/features/settings';
+import { LOCALE_OPTIONS, useTranslation, type TranslationKey } from '@/i18n';
+import type { Locale } from '@/types';
 import { BuildLibrary } from './BuildLibrary';
 
 type Mode = 'studio' | 'overlay';
 type Tab = 'editor' | 'preview' | 'settings';
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'editor', label: 'Editor' },
-  { id: 'preview', label: 'Overlay' },
-  { id: 'settings', label: 'Settings' },
+const TABS: { id: Tab; labelKey: TranslationKey }[] = [
+  { id: 'editor', labelKey: 'nav.editor' },
+  { id: 'preview', labelKey: 'nav.overlay' },
+  { id: 'settings', labelKey: 'nav.settings' },
 ];
 
 export function StudioShell() {
+  const { t, locale, setLocale } = useTranslation();
   const [mode, setMode] = useState<Mode>('studio');
   const [tab, setTab] = useState<Tab>('editor');
 
@@ -35,7 +38,7 @@ export function StudioShell() {
           className="flex gap-0.5 rounded-full bg-white/5 p-0.5 ring-1 ring-white/8"
           aria-label="Studio tabs"
         >
-          {TABS.map(({ id, label }) => (
+          {TABS.map(({ id, labelKey }) => (
             <button
               key={id}
               type="button"
@@ -47,10 +50,23 @@ export function StudioShell() {
                   : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >
-              {label}
+              {t(labelKey)}
             </button>
           ))}
         </nav>
+        <select
+          aria-label="Language"
+          title={t('nav.language')}
+          value={locale}
+          onChange={(e) => setLocale(e.target.value as Locale)}
+          className="ml-auto rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/8 focus:outline-none focus:ring-amber-400/60"
+        >
+          {LOCALE_OPTIONS.map((opt) => (
+            <option key={opt.code} value={opt.code}>
+              {opt.short}
+            </option>
+          ))}
+        </select>
       </header>
       <div className="flex min-h-0 flex-1">
         <BuildLibrary onLaunchOverlay={launch} />

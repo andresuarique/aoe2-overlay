@@ -1,8 +1,15 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { DEFAULT_SETTINGS, type HotkeyBindings, type OverlayLayout, type OverlaySettings } from '@/types';
+import {
+  DEFAULT_SETTINGS,
+  type HotkeyBindings,
+  type Locale,
+  type OverlayLayout,
+  type OverlaySettings,
+} from '@/types';
 
 interface SettingsState extends OverlaySettings {
+  setLocale: (locale: Locale) => void;
   setPrevStepsCount: (count: number) => void;
   setNextStepsCount: (count: number) => void;
   setGameSpeed: (speed: number) => void;
@@ -20,6 +27,7 @@ export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       ...DEFAULT_SETTINGS,
+      setLocale: (locale) => set({ locale }),
       setPrevStepsCount: (count) => set({ prevStepsCount: clamp(Math.round(count), 0, 5) }),
       setNextStepsCount: (count) => set({ nextStepsCount: clamp(Math.round(count), 0, 5) }),
       setGameSpeed: (speed) => set({ gameSpeed: clamp(Number(speed) || 1.7, 0.5, 4.0) }),

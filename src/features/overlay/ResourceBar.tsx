@@ -1,4 +1,5 @@
 import { GameIcon } from '@/components/GameIcon';
+import { useTranslation } from '@/i18n';
 import type { ResourceDistribution } from '@/types';
 
 interface ResourceBarProps {
@@ -21,7 +22,8 @@ const ITEMS: Array<{
 ];
 
 export function ResourceBar({ resources, estimatedVillagers, compact = false }: ResourceBarProps) {
-  const activeItems = ITEMS.filter((item) => {
+  const { t } = useTranslation();
+  const activeItems =ITEMS.filter((item) => {
     const val = resources[item.key];
     return val !== undefined && val > 0;
   });
@@ -35,7 +37,7 @@ export function ResourceBar({ resources, estimatedVillagers, compact = false }: 
     >
       <div className="flex flex-wrap items-center gap-3">
         {activeItems.length === 0 ? (
-          <span className="text-zinc-500">No resource targets</span>
+          <span className="text-zinc-500">{t('overlay.noTargets')}</span>
         ) : (
           activeItems.map((item) => (
             <span
