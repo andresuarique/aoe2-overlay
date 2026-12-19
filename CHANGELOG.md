@@ -3,6 +3,7 @@
 All notable changes to `aoe2-overlay` will be documented in this file.
 
 ## [Unreleased]
+- No-Scrollbar Overlay & OS-Wide Global Shortcuts: Removed scrollbars inside the floating overlay window (`overlay-mode`) and registered native Windows global shortcuts in `src-tauri/src/shortcuts.rs` (`Alt+Space`, `Alt+Left/Right`, `Alt+Up/Down`, `Alt+L`, `Alt+H`) so controls work even while AoE2 has focus or click-through lock is enabled.
 - Compact Overlay, Hide Button & Sound Cues: Shrunk overlay window (`350x370`), timer, buttons, and step cards; added a direct Hide Overlay button (`EyeOff`) and subtle Web Audio API sound cues (~3s before step change + chime on step change) with mute toggle and Settings control.
 - Community Builds & Enhanced Importer: Preloaded all 9 builds from `builds.json` into `communityBuilds.ts` with 117/118 steps auto-converted to multi-language structured actions (EN/ES/FR/DE), added 10 additional AoE2 icons + Franks/Incas profiles, and upgraded `rtsOverlayImport.ts` to support concatenated multi-JSON imports and structured action parsing.
 - Structured Actions & Custom Dropdowns: Added selectable, auto-translated step actions (`Send`, `Build`, `Queue`, `Lure`, `Research`, `Advance`, `Train`, `Move`, `Seed`) + localized AoE2 icon labels across EN/ES/FR/DE while keeping optional free text, and replaced all native `<select>` elements with custom dark `AppSelect` dropdowns featuring AoE2 icons.

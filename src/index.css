@@ -48,3 +48,15 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.24);
 }
+
+/* Never show scrollbars inside the floating overlay window */
+html.overlay-mode,
+body.overlay-mode,
+body.overlay-mode #root {
+  overflow: hidden !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body.overlay-mode ::-webkit-scrollbar {
+  display: none;
+}
