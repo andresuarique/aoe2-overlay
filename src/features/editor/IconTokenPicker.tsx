@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { GameIcon } from '@/components/GameIcon';
 import { ICON_TOKEN_LIST, type IconCategory } from '@/data/icons';
+import { useTranslation, type TranslationKey } from '@/i18n';
 
 interface IconTokenPickerProps {
   onInsertToken: (token: string) => void;
@@ -8,17 +9,18 @@ interface IconTokenPickerProps {
 
 type Filter = 'all' | IconCategory;
 
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'resources', label: 'Resources' },
-  { id: 'eco', label: 'Eco' },
-  { id: 'buildings', label: 'Buildings' },
-  { id: 'units', label: 'Units' },
-  { id: 'techs', label: 'Techs' },
-  { id: 'ages', label: 'Ages' },
+const FILTERS: { id: Filter; labelKey: TranslationKey }[] = [
+  { id: 'all', labelKey: 'icons.all' },
+  { id: 'resources', labelKey: 'icons.resources' },
+  { id: 'eco', labelKey: 'icons.eco' },
+  { id: 'buildings', labelKey: 'icons.buildings' },
+  { id: 'units', labelKey: 'icons.units' },
+  { id: 'techs', labelKey: 'icons.techs' },
+  { id: 'ages', labelKey: 'icons.ages' },
 ];
 
 export function IconTokenPicker({ onInsertToken }: IconTokenPickerProps) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
 
@@ -38,7 +40,7 @@ export function IconTokenPicker({ onInsertToken }: IconTokenPickerProps) {
       aria-label="Icon token picker"
     >
       <div className="mb-2 flex flex-wrap items-center gap-1">
-        {FILTERS.map(({ id, label }) => (
+        {FILTERS.map(({ id, labelKey }) => (
           <button
             key={id}
             type="button"
@@ -50,7 +52,7 @@ export function IconTokenPicker({ onInsertToken }: IconTokenPickerProps) {
                 : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'
             }`}
           >
-            {label}
+            {t(labelKey)}
           </button>
         ))}
         <input

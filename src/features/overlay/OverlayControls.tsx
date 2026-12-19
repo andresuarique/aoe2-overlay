@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { CIVILIZATIONS } from '@/data';
 import { formatGameTime } from '@/engine';
+import { useTranslation } from '@/i18n';
 import { GAME_SPEED_PRESETS } from '@/types';
 
 interface OverlayControlsProps {
@@ -39,6 +40,7 @@ const SELECT =
 
 export function OverlayControls(props: OverlayControlsProps) {
   const { isRunning, isLocked } = props;
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col gap-1.5 rounded-xl bg-zinc-950/90 px-2 py-1.5 ring-1 ring-white/10 backdrop-blur-md">
       <div className="flex flex-wrap items-center gap-1">
@@ -131,7 +133,7 @@ export function OverlayControls(props: OverlayControlsProps) {
               onClick={props.onOpenStudio}
             >
               <SlidersHorizontal size={13} />
-              <span>Studio</span>
+              <span>{t('overlay.studio')}</span>
             </button>
           )}
         </div>

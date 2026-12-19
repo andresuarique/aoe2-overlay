@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { GameIcon } from '@/components/GameIcon';
 import { getCivilizationById } from '@/data';
 import { computeBuildTimeline, getTeleprompterState, realToGameSeconds } from '@/engine';
+import { useTranslation } from '@/i18n';
 import { setNativeClickThrough } from '@/lib/nativeBridge';
 import { useOverlayHotkeys } from '@/lib/useHotkeys';
 import { useBuildStore, useOverlayStore, useSettingsStore } from '@/store';
@@ -20,6 +21,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
   const selectedBuildId = useBuildStore((s) => s.selectedBuildId);
   const overlay = useOverlayStore();
   const settings = useSettingsStore();
+  const { t } = useTranslation();
   const { isRunning, tick, isLocked } = overlay;
   const { prevStepsCount, nextStepsCount, gameSpeed, layout, opacity, scale, showResourceBar } = settings;
 
@@ -109,7 +111,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
   if (!overlay.isVisible) {
     return (
       <span className="inline-block rounded bg-zinc-900/80 px-2 py-0.5 text-[10px] text-zinc-500">
-        Overlay hidden (Alt+H)
+        {t('overlay.hiddenBadge', { hotkey: 'Alt+H' })}
       </span>
     );
   }
@@ -148,7 +150,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       )}
       {isLocked && (
         <span className="self-end rounded bg-zinc-900/80 px-1.5 py-0.5 text-[10px] text-zinc-500">
-          Locked (Alt+L)
+          {t('overlay.lockedBadge', { hotkey: 'Alt+L' })}
         </span>
       )}
     </div>

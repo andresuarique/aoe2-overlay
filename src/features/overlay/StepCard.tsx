@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { GameIcon } from '@/components/GameIcon';
 import { AGE_ICON_SRC } from '@/data/icons';
 import { formatGameTime, type TeleprompterItem } from '@/engine';
+import { useTranslation } from '@/i18n';
 import { TokenText } from './TokenText';
 
 interface StepCardProps {
@@ -16,6 +17,7 @@ interface StepCardProps {
 const MOTION = 'transition-all duration-300 ease-out animate-step-enter';
 
 export function StepCard({ item, progress = 0, locked = false, onSelectStep, className = '' }: StepCardProps) {
+  const { t } = useTranslation();
   const { computed, role, secondsUntilStart } = item;
   const { step, index, startGameSeconds } = computed;
   const clickable = !locked && !!onSelectStep;
@@ -89,7 +91,7 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
         <GameIcon src={AGE_ICON_SRC[step.age]} alt={step.age} size="xs" />
         <span className="num font-semibold">#{index + 1}</span>
         <span className="num rounded-full bg-sky-400/10 px-2 py-0.5 text-sky-300">
-          Next in {formatGameTime(secondsUntilStart)}
+          {t('overlay.nextIn', { time: formatGameTime(secondsUntilStart) })}
         </span>
       </div>
       <TokenText text={step.instruction} iconSize="xs" className="block text-zinc-200" />

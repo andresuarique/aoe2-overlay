@@ -26,6 +26,17 @@ describe('SettingsPanel', () => {
     expect(useSettingsStore.getState().gameSpeed).toBe(2.0);
   });
 
+  it.each([
+    ['Español', 'es', 'Ajustes del Overlay'],
+    ['Français', 'fr', "Paramètres de l'Overlay"],
+    ['Deutsch', 'de', 'Overlay-Einstellungen'],
+  ] as const)('switches language to %s', (label, code, heading) => {
+    render(<SettingsPanel />);
+    fireEvent.click(screen.getByRole('button', { name: label }));
+    expect(useSettingsStore.getState().locale).toBe(code);
+    expect(screen.getByRole('heading', { name: heading })).toBeTruthy();
+  });
+
   it('resets to defaults', () => {
     render(<SettingsPanel />);
     fireEvent.change(screen.getByLabelText('Previous steps shown'), { target: { value: '4' } });

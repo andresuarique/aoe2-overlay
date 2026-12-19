@@ -4,6 +4,7 @@ import { GameIcon } from '@/components/GameIcon';
 import { AGE_ICON_SRC, ICON_TOKENS } from '@/data/icons';
 import { formatGameTime } from '@/engine';
 import { TokenText } from '@/features/overlay/TokenText';
+import { useTranslation, type TranslationKey } from '@/i18n';
 import type { Age, BuildStep, ComputedStep, ResourceDistribution, TcEvent } from '@/types';
 import { IconTokenPicker } from './IconTokenPicker';
 
@@ -17,6 +18,12 @@ interface StepEditorRowProps {
 }
 
 const AGES: Age[] = ['dark', 'feudal', 'castle', 'imperial'];
+const AGE_KEYS: Record<Age, TranslationKey> = {
+  dark: 'age.dark',
+  feudal: 'age.feudal',
+  castle: 'age.castle',
+  imperial: 'age.imperial',
+};
 const TC_EVENTS: { value: TcEvent; label: string }[] = [
   { value: 'loom', label: 'Loom' },
   { value: 'feudal_age', label: 'Feudal' },
@@ -49,6 +56,7 @@ export function StepEditorRow({
   onMove,
   onDelete,
 }: StepEditorRowProps) {
+  const { t } = useTranslation();
   const { step, index } = computedStep;
   const [pickerOpen, setPickerOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -87,7 +95,7 @@ export function StepEditorRow({
           type="text"
           value={step.instruction}
           onChange={(e) => patch({ instruction: e.target.value })}
-          placeholder="Instruction, e.g. Send 4 @villager to @wood"
+          placeholder={t('editor.instructionPlaceholder')}
           aria-label={`Step ${n} instruction`}
           className={`${inputCls} min-w-0 flex-1 py-1.5 text-sm`}
         />
@@ -99,7 +107,7 @@ export function StepEditorRow({
           className={`${iconBtn} flex items-center gap-1 border border-white/8 px-2 text-[11px] ${pickerOpen ? 'text-amber-300' : ''}`}
         >
           <Smile className="h-3.5 w-3.5" />
-          Icons
+          {t('editor.icons')}
         </button>
         <div className="flex items-center">
           <button type="button" className={iconBtn} disabled={isFirst} onClick={() => onMove(-1)} aria-label={`Move step ${n} up`}>
@@ -132,7 +140,7 @@ export function StepEditorRow({
       )}
 
       <div className="mt-2.5 flex flex-wrap items-center gap-3 pl-9 text-[11px] text-zinc-400">
-        <label className="flex items-center gap-1" title="Target villagers">
+        <label className="flex items-center gap-1" title={t('editor.targetVils')}>
           <GameIcon src={ICON_TOKENS.villager.src} alt="Villagers" size="xs" />
           <input
             type="number"
@@ -159,7 +167,7 @@ export function StepEditorRow({
         <div className="ml-auto flex items-center gap-1.5">
           {eventCount > 0 && (
             <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-amber-300">
-              {eventCount} TC event{eventCount > 1 ? 's' : ''}
+              {eventCount} {t('editor.tcEvents')}
             </span>
           )}
           {hasManual && (
@@ -171,7 +179,7 @@ export function StepEditorRow({
             aria-expanded={moreOpen}
             className="inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-zinc-400 hover:bg-white/10 hover:text-zinc-100"
           >
-            More
+            {moreOpen ? t('editor.less') : t('editor.more')}
             <ChevronDown className={`h-3 w-3 transition-transform ${moreOpen ? 'rotate-180' : ''}`} />
           </button>
         </div>
@@ -181,7 +189,7 @@ export function StepEditorRow({
         <div className="mt-3 space-y-2 border-t border-white/5 pt-3 pl-9 text-[11px] text-zinc-400">
           <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-1">
-              Age
+              {t('editor.age')}
               <select
                 value={step.age}
                 onChange={(e) => patch({ age: e.target.value as Age })}
@@ -190,13 +198,13 @@ export function StepEditorRow({
               >
                 {AGES.map((age) => (
                   <option key={age} value={age}>
-                    {age[0].toUpperCase() + age.slice(1)}
+                    {t(AGE_KEYS[age])}
                   </option>
                 ))}
               </select>
             </label>
             <label className="flex items-center gap-1">
-              Manual sec
+              {t('editor.manualSec')}
               <input
                 type="number"
                 min={0}
@@ -207,7 +215,7 @@ export function StepEditorRow({
               />
             </label>
             <label className="flex items-center gap-1">
-              Builders
+              {t('editor.builders')}
               <input
                 type="number"
                 min={0}
@@ -222,12 +230,12 @@ export function StepEditorRow({
             type="text"
             value={step.note ?? ''}
             onChange={(e) => patch({ note: e.target.value || undefined })}
-            placeholder="Optional note"
+            placeholder={t('editor.notePlaceholder')}
             aria-label={`Step ${n} note`}
             className={`${inputCls} w-full`}
           />
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1">TC Events</span>
+            <span className="mr-1">{t('editor.tcEvents')}</span>
             {TC_EVENTS.map(({ value, label }) => {
               const on = step.tcEvents?.includes(value) ?? false;
               return (

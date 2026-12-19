@@ -3,6 +3,7 @@ import { Download, Play, Plus } from 'lucide-react';
 import { GameIcon } from '@/components/GameIcon';
 import { CIVILIZATIONS, getCivilizationById } from '@/data';
 import { computeBuildTimeline } from '@/engine';
+import { useTranslation } from '@/i18n';
 import { useBuildStore, useOverlayStore } from '@/store';
 import type { BuildOrder, BuildStep } from '@/types';
 import { StepEditorRow } from './StepEditorRow';
@@ -19,6 +20,7 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
   const selectedBuildId = useBuildStore((s) => s.selectedBuildId);
   const updateBuild = useBuildStore((s) => s.updateBuild);
   const { setSelectedCivId, resetTimer } = useOverlayStore();
+  const { t } = useTranslation();
 
   const build = builds.find((b) => b.id === selectedBuildId) ?? builds[0];
   const [previewByBuild, setPreviewByBuild] = useState<Record<string, string>>({});
@@ -33,7 +35,7 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
   );
 
   if (!build) {
-    return <div className="p-6 text-sm text-zinc-500">No build order selected.</div>;
+    return <div className="p-6 text-sm text-zinc-500">{t('editor.empty')}</div>;
   }
 
   const save = (changes: Partial<BuildOrder>) => updateBuild({ ...build, ...changes });
@@ -81,7 +83,7 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
   const tagsText = tagsDraft?.id === build.id ? tagsDraft.text : build.tags.join(', ');
   const commitTags = (text: string) => {
     setTagsDraft({ id: build.id, text });
-    save({ tags: text.split(',').map((t) => t.trim()).filter(Boolean) });
+    save({ tags: text.split(',').map((tag) => tag.trim()).filter(Boolean) });
   };
 
   return (
@@ -103,7 +105,7 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:bg-white/5"
             >
               <Download className="h-3.5 w-3.5" />
-              {copied ? 'Copied!' : 'Export JSON'}
+              {copied ? t('editor.copied') : t('editor.exportJson')}
             </button>
             <button
               type="button"
@@ -111,12 +113,12 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
               className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
             >
               <Play className="h-3.5 w-3.5" />
-              Launch Overlay
+              {t('editor.launchOverlay')}
             </button>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-2 text-[11px] text-zinc-500">
             <label className="flex items-center gap-1.5">
-              Recommended Civ
+              {t('editor.recommendedCiv')}
               <select
                 value={build.recommendedCivId}
                 onChange={(e) => save({ recommendedCivId: e.target.value })}
@@ -131,7 +133,7 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
               </select>
             </label>
             <label className="flex items-center gap-1.5">
-              Preview Civ
+              {t('editor.previewCiv')}
               {previewCiv.iconSrc && <GameIcon src={previewCiv.iconSrc} alt={previewCiv.name} size="md" />}
               <select
                 value={previewCivId}
@@ -147,7 +149,7 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
               </select>
             </label>
             <label className="flex min-w-40 flex-1 items-center gap-1.5">
-              Tags
+              {t('editor.tagsPlaceholder').split(' ')[0]}
               <input
                 type="text"
                 value={tagsText}
@@ -180,7 +182,7 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
           className="inline-flex w-full items-center justify-center gap-1 rounded-xl border border-dashed border-white/15 py-3 text-xs text-zinc-400 transition-colors hover:border-amber-400/60 hover:text-amber-300"
         >
           <Plus className="h-3.5 w-3.5" />
-          Add Step
+          {t('editor.addStep')}
         </button>
         </div>
       </div>

@@ -1,5 +1,7 @@
 export type OverlayLayout = 'vertical-teleprompter' | 'compact-bar' | 'minimal-card';
 
+export type Locale = 'en' | 'es' | 'fr' | 'de';
+
 export interface HotkeyBindings {
   toggleTimer: string;
   nextStep: string;
@@ -12,6 +14,7 @@ export interface HotkeyBindings {
 }
 
 export interface OverlaySettings {
+  locale: Locale;
   prevStepsCount: number;
   nextStepsCount: number;
   gameSpeed: number;
@@ -30,6 +33,7 @@ export const GAME_SPEED_PRESETS = [
 ] as const;
 
 export const DEFAULT_SETTINGS: OverlaySettings = {
+  locale: 'en',
   prevStepsCount: 1,
   nextStepsCount: 1,
   gameSpeed: 1.7,
