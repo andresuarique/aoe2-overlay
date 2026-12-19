@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BuildEditor } from '@/features/editor';
 import { OverlayView } from '@/features/overlay';
+import { SettingsPanel } from '@/features/settings';
 import { BuildLibrary } from './BuildLibrary';
 
 type Mode = 'studio' | 'overlay';
@@ -49,7 +50,7 @@ export function StudioShell() {
       <div className="flex min-h-0 flex-1">
         <BuildLibrary onLaunchOverlay={launch} />
         {tab === 'settings' ? (
-          <div className="flex-1 p-6 text-sm text-zinc-500">Settings arrive in Phase 4.</div>
+          <SettingsPanel />
         ) : (
           <BuildEditor onLaunchOverlay={launch} />
         )}
