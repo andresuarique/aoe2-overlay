@@ -111,6 +111,41 @@ export const CIVILIZATIONS: CivilizationProfile[] = [
     strongAgainst: ['Archer civs'],
     counters: ['Hand Cannoneers', 'Champions', 'Cataphracts', 'Jaguar Warriors'],
   },
+  {
+    id: 'franks',
+    name: 'Franks',
+    iconSrc: '/icons/aoe2/civ_franks.webp',
+    startingVillagers: 3,
+    tcWorkRate: STANDARD_WORK_RATE,
+    ageUpSpeedMultiplier: 1.0,
+    specialty: 'Cavalry & cheap Castles',
+    bonuses: [
+      'Farm upgrades are free',
+      'Castles cost 15% less in Castle Age, 25% less in Imperial',
+      'Cavalry have +20% HP starting in Feudal Age',
+      'Foragers work 15% faster',
+    ],
+    uniqueUnits: [{ name: 'Throwing Axeman', role: 'Ranged melee infantry' }],
+    strongAgainst: ['Archers', 'Infantry'],
+    counters: ['Halberdiers', 'Camels', 'Monks'],
+  },
+  {
+    id: 'incas',
+    name: 'Incas',
+    iconSrc: '/icons/aoe2/civ_incas.webp',
+    startingVillagers: 3,
+    tcWorkRate: STANDARD_WORK_RATE,
+    ageUpSpeedMultiplier: 1.0,
+    specialty: 'Infantry & flexible counter units',
+    bonuses: [
+      'Start with a free Llama',
+      'Military units cost less food per Age',
+      'Houses support 10 population',
+    ],
+    uniqueUnits: [{ name: 'Kamayuk', role: 'Anti-cavalry 1-range infantry' }],
+    strongAgainst: ['Cavalry', 'Archers'],
+    counters: ['Hand Cannoneers', 'Scorpions', 'Champions'],
+  },
 ];
 
 export function getCivilizationById(id: string): CivilizationProfile {
