@@ -5,6 +5,8 @@ All notable changes to `aoe2-overlay` will be documented in this file.
 > **Inspiration & Credits:** This project is inspired by [CraftySalamander/RTS_Overlay](https://github.com/CraftySalamander/RTS_Overlay) (single-monitor AoE2 overlay concept, JSON import compatibility, and AoE2:DE `.webp` icon assets), with preloaded community build orders adapted from [buildorderguide.com](https://www.buildorderguide.com).
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-19
 - **Security Hardening, Polish & Credits:** Enabled strict Tauri CSP (`default-src 'self'`), disabled `withGlobalTauri`, split Studio/Overlay capabilities, added JSON import size/schema validation, scoped gameplay global shortcuts to only stay active while the overlay is visible, added `focus_studio_window`, replaced the final native `<select>` in Settings with `AppSelect`, and updated `README.md` / `CHANGELOG.md` with full credits.
 - **Ultra-Compact Mode & Quick Scale Controls:** Added an icons-only Ultra-Compact mode (`268px` width, single-row controls, hides redundant icon labels & notes) plus live `-` / `+` scale buttons (`70%–140%`) directly in the overlay with automatic window resizing.
 - **No-Scrollbar Overlay & OS-Wide Global Shortcuts:** Removed scrollbars inside the floating overlay window (`overlay-mode`) and registered native Windows global shortcuts in `src-tauri/src/shortcuts.rs` (`Alt+Space`, `Alt+Left/Right`, `Alt+Up/Down`, `Alt+L`, `Alt+H`).
