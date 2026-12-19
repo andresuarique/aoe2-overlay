@@ -8,6 +8,7 @@ export interface CivilizationUniqueUnit {
 export interface CivilizationProfile {
   id: string;
   name: string;
+  iconSrc?: string;
   /** Starting villager count (Standard: 3, Mayans: 4, Chinese: 6) */
   startingVillagers: number;
   /** Town Center work rate multiplier by age (Persians: 1.05 / 1.10 / 1.15 / 1.20) */

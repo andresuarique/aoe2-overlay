@@ -1,3 +1,4 @@
+import { GameIcon } from '@/components/GameIcon';
 import type { ResourceDistribution } from '@/types';
 
 interface ResourceBarProps {
@@ -9,14 +10,14 @@ interface ResourceBarProps {
 const ITEMS: Array<{
   key: keyof ResourceDistribution;
   label: string;
-  emoji: string;
+  src: string;
   color: string;
 }> = [
-  { key: 'food', label: 'Food', emoji: '🥩', color: 'text-rose-400' },
-  { key: 'wood', label: 'Wood', emoji: '🪵', color: 'text-emerald-400' },
-  { key: 'gold', label: 'Gold', emoji: '🪙', color: 'text-amber-400' },
-  { key: 'stone', label: 'Stone', emoji: '🪨', color: 'text-zinc-300' },
-  { key: 'builders', label: 'Build', emoji: '🔨', color: 'text-sky-300' },
+  { key: 'food', label: 'Food', src: '/icons/aoe2/food.webp', color: 'text-rose-200' },
+  { key: 'wood', label: 'Wood', src: '/icons/aoe2/wood.webp', color: 'text-emerald-200' },
+  { key: 'gold', label: 'Gold', src: '/icons/aoe2/gold.webp', color: 'text-amber-200' },
+  { key: 'stone', label: 'Stone', src: '/icons/aoe2/stone.webp', color: 'text-zinc-200' },
+  { key: 'builders', label: 'Builders', src: '/icons/aoe2/builder.webp', color: 'text-sky-200' },
 ];
 
 export function ResourceBar({ resources, estimatedVillagers, compact = false }: ResourceBarProps) {
@@ -27,34 +28,35 @@ export function ResourceBar({ resources, estimatedVillagers, compact = false }: 
 
   return (
     <div
-      className={`flex flex-wrap items-center justify-between gap-2 rounded border border-zinc-800/90 bg-zinc-950/85 ${
-        compact ? 'px-2 py-1 text-xs' : 'px-2.5 py-1.5 text-xs'
+      className={`flex flex-wrap items-center justify-between gap-2 rounded-lg bg-zinc-950/75 ring-1 ring-white/10 ${
+        compact ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-xs'
       }`}
       aria-label="Target resource distribution"
     >
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-3">
         {activeItems.length === 0 ? (
           <span className="text-zinc-500">No resource targets</span>
         ) : (
           activeItems.map((item) => (
             <span
               key={item.key}
-              className={`num inline-flex items-center gap-1 font-semibold ${item.color}`}
+              className={`num inline-flex items-center gap-1.5 font-semibold transition-all duration-300 ${item.color}`}
               title={item.label}
             >
-              <span aria-hidden="true">{item.emoji}</span>
-              <span>{resources[item.key]}</span>
+              <GameIcon src={item.src} alt={item.label} size={compact ? 'xs' : 'sm'} />
+              <span className="text-sm">{resources[item.key]}</span>
             </span>
           ))
         )}
       </div>
+
       {estimatedVillagers !== undefined && (
         <span
-          className="num inline-flex items-center gap-1 rounded bg-zinc-900 px-1.5 py-0.5 text-[11px] font-medium text-sky-300"
+          className="num inline-flex items-center gap-1.5 rounded-md bg-white/[0.06] px-2 py-0.5 text-xs font-medium text-sky-200 ring-1 ring-white/10"
           title="Estimated villager count"
         >
-          <span aria-hidden="true">👷</span>
-          <span>~{estimatedVillagers} vils</span>
+          <GameIcon src="/icons/aoe2/villager.webp" alt="Villagers" size="xs" />
+          <span>~{estimatedVillagers}</span>
         </span>
       )}
     </div>

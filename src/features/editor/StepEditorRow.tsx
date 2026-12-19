@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, Smile, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, Smile, Trash2 } from 'lucide-react';
+import { GameIcon } from '@/components/GameIcon';
+import { AGE_ICON_SRC, ICON_TOKENS } from '@/data/icons';
 import { formatGameTime } from '@/engine';
 import { TokenText } from '@/features/overlay/TokenText';
 import type { Age, BuildStep, ComputedStep, ResourceDistribution, TcEvent } from '@/types';
@@ -21,16 +23,17 @@ const TC_EVENTS: { value: TcEvent; label: string }[] = [
   { value: 'castle_age', label: 'Castle' },
   { value: 'imperial_age', label: 'Imperial' },
 ];
-const RESOURCE_FIELDS: { key: keyof ResourceDistribution; label: string }[] = [
+const RESOURCE_FIELDS: { key: 'food' | 'wood' | 'gold' | 'stone'; label: string }[] = [
   { key: 'food', label: 'Food' },
   { key: 'wood', label: 'Wood' },
   { key: 'gold', label: 'Gold' },
   { key: 'stone', label: 'Stone' },
-  { key: 'builders', label: 'Build' },
 ];
 
 const inputCls =
-  'rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-100 focus:border-amber-500 focus:outline-none';
+  'rounded-md border border-white/8 bg-zinc-950 px-2 py-1 text-xs text-zinc-100 focus:border-amber-400/60 focus:outline-none';
+const iconBtn =
+  'rounded-md p-1 text-zinc-500 transition-colors hover:bg-white/10 hover:text-zinc-100 disabled:opacity-30';
 
 function parseNum(value: string): number | undefined {
   if (value.trim() === '') return undefined;
@@ -48,6 +51,7 @@ export function StepEditorRow({
 }: StepEditorRowProps) {
   const { step, index } = computedStep;
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const n = index + 1;
 
   const patch = (changes: Partial<BuildStep>) => onChange({ ...step, ...changes });
@@ -59,38 +63,45 @@ export function StepEditorRow({
     patch({ tcEvents: next.length > 0 ? next : undefined });
   };
 
-  const iconBtn = 'rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30';
+  const hasTokens = step.instruction.includes('@');
+  const eventCount = step.tcEvents?.length ?? 0;
+  const hasManual = step.manualGameSeconds !== undefined;
 
   return (
     <div
-      className="rounded border border-zinc-800 bg-zinc-900/60 p-3"
+      className="rounded-xl border border-white/8 bg-zinc-900/50 p-3.5 transition-colors hover:border-white/15"
       data-testid="step-row"
       aria-label={`Step ${n}`}
     >
-      <div className="flex items-center gap-2">
-        <span className="rounded bg-zinc-800 px-2 py-0.5 text-xs font-bold tabular-nums text-amber-400">
-          {n}
-        </span>
+      <div className="flex items-center gap-2.5">
+        <span className="w-6 text-center text-xs font-bold tabular-nums text-amber-400">{n}</span>
+        <GameIcon src={AGE_ICON_SRC[step.age]} alt={step.age} size="sm" />
         <span
-          className="rounded border border-zinc-700 px-1.5 py-0.5 font-mono text-xs tabular-nums text-zinc-200"
+          className="rounded-md bg-white/5 px-1.5 py-0.5 font-mono text-xs tabular-nums text-zinc-300"
           aria-label={`Step ${n} time`}
           data-testid="step-time"
         >
           {formatGameTime(computedStep.startGameSeconds)}
         </span>
-        <select
-          value={step.age}
-          onChange={(e) => patch({ age: e.target.value as Age })}
-          aria-label={`Step ${n} age`}
-          className={inputCls}
+        <input
+          type="text"
+          value={step.instruction}
+          onChange={(e) => patch({ instruction: e.target.value })}
+          placeholder="Instruction, e.g. Send 4 @villager to @wood"
+          aria-label={`Step ${n} instruction`}
+          className={`${inputCls} min-w-0 flex-1 py-1.5 text-sm`}
+        />
+        <button
+          type="button"
+          onClick={() => setPickerOpen((v) => !v)}
+          aria-label={`Toggle icon picker for step ${n}`}
+          aria-expanded={pickerOpen}
+          className={`${iconBtn} flex items-center gap-1 border border-white/8 px-2 text-[11px] ${pickerOpen ? 'text-amber-300' : ''}`}
         >
-          {AGES.map((age) => (
-            <option key={age} value={age}>
-              {age[0].toUpperCase() + age.slice(1)}
-            </option>
-          ))}
-        </select>
-        <div className="ml-auto flex items-center gap-0.5">
+          <Smile className="h-3.5 w-3.5" />
+          Icons
+        </button>
+        <div className="flex items-center">
           <button type="button" className={iconBtn} disabled={isFirst} onClick={() => onMove(-1)} aria-label={`Move step ${n} up`}>
             <ArrowUp className="h-3.5 w-3.5" />
           </button>
@@ -103,27 +114,8 @@ export function StepEditorRow({
         </div>
       </div>
 
-      <div className="mt-2 flex items-center gap-1.5">
-        <input
-          type="text"
-          value={step.instruction}
-          onChange={(e) => patch({ instruction: e.target.value })}
-          placeholder="Instruction, e.g. Send 4 @villager to @wood"
-          aria-label={`Step ${n} instruction`}
-          className={`${inputCls} flex-1`}
-        />
-        <button
-          type="button"
-          onClick={() => setPickerOpen((v) => !v)}
-          aria-label={`Toggle icon picker for step ${n}`}
-          aria-expanded={pickerOpen}
-          className={`${iconBtn} border border-zinc-800`}
-        >
-          <Smile className="h-3.5 w-3.5" />
-        </button>
-      </div>
       {pickerOpen && (
-        <div className="mt-1.5">
+        <div className="mt-2">
           <IconTokenPicker
             onInsertToken={(token) => {
               const base = step.instruction;
@@ -133,79 +125,130 @@ export function StepEditorRow({
           />
         </div>
       )}
-      <div className="mt-1.5 min-h-5 text-xs text-zinc-300" aria-label={`Step ${n} preview`}>
-        <TokenText text={step.instruction} />
-      </div>
+      {hasTokens && (
+        <div className="mt-2 pl-9 text-sm text-zinc-300" aria-label={`Step ${n} preview`}>
+          <TokenText text={step.instruction} />
+        </div>
+      )}
 
-      <input
-        type="text"
-        value={step.note ?? ''}
-        onChange={(e) => patch({ note: e.target.value || undefined })}
-        placeholder="Optional note"
-        aria-label={`Step ${n} note`}
-        className={`${inputCls} mt-1.5 w-full`}
-      />
-
-      <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-        <label className="flex items-center gap-1">
-          Target Vils
+      <div className="mt-2.5 flex flex-wrap items-center gap-3 pl-9 text-[11px] text-zinc-400">
+        <label className="flex items-center gap-1" title="Target villagers">
+          <GameIcon src={ICON_TOKENS.villager.src} alt="Villagers" size="xs" />
           <input
             type="number"
             min={0}
             value={step.targetVillagers ?? ''}
             onChange={(e) => patch({ targetVillagers: parseNum(e.target.value) })}
             aria-label={`Step ${n} target villagers`}
-            className={`${inputCls} w-16 tabular-nums`}
+            className={`${inputCls} w-14 tabular-nums`}
           />
         </label>
-        <label className="flex items-center gap-1">
-          Manual sec
-          <input
-            type="number"
-            min={0}
-            value={step.manualGameSeconds ?? ''}
-            onChange={(e) => patch({ manualGameSeconds: parseNum(e.target.value) })}
-            aria-label={`Step ${n} manual seconds`}
-            className={`${inputCls} w-16 tabular-nums`}
-          />
-        </label>
-        <div className="flex gap-1">
-          {TC_EVENTS.map(({ value, label }) => {
-            const on = step.tcEvents?.includes(value) ?? false;
-            return (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggleEvent(value)}
-                className={`rounded border px-1.5 py-0.5 ${
-                  on
-                    ? 'border-amber-500 bg-amber-500/20 text-amber-300'
-                    : 'border-zinc-800 text-zinc-400 hover:border-zinc-700'
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-zinc-400">
         {RESOURCE_FIELDS.map(({ key, label }) => (
-          <label key={key} className="flex items-center gap-1">
-            {label}
+          <label key={key} className="flex items-center gap-1" title={label}>
+            <GameIcon src={ICON_TOKENS[key].src} alt={label} size="xs" />
             <input
               type="number"
               min={0}
               value={step.resources[key] ?? ''}
               onChange={(e) => setResource(key, e.target.value)}
               aria-label={`Step ${n} ${label}`}
-              className={`${inputCls} w-14 tabular-nums`}
+              className={`${inputCls} w-12 tabular-nums`}
             />
           </label>
         ))}
+        <div className="ml-auto flex items-center gap-1.5">
+          {eventCount > 0 && (
+            <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-amber-300">
+              {eventCount} TC event{eventCount > 1 ? 's' : ''}
+            </span>
+          )}
+          {hasManual && (
+            <span className="rounded-full bg-sky-400/15 px-2 py-0.5 text-sky-300">Manual time</span>
+          )}
+          <button
+            type="button"
+            onClick={() => setMoreOpen((v) => !v)}
+            aria-expanded={moreOpen}
+            className="inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-zinc-400 hover:bg-white/10 hover:text-zinc-100"
+          >
+            More
+            <ChevronDown className={`h-3 w-3 transition-transform ${moreOpen ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
       </div>
+
+      {moreOpen && (
+        <div className="mt-3 space-y-2 border-t border-white/5 pt-3 pl-9 text-[11px] text-zinc-400">
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-1">
+              Age
+              <select
+                value={step.age}
+                onChange={(e) => patch({ age: e.target.value as Age })}
+                aria-label={`Step ${n} age`}
+                className={inputCls}
+              >
+                {AGES.map((age) => (
+                  <option key={age} value={age}>
+                    {age[0].toUpperCase() + age.slice(1)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-1">
+              Manual sec
+              <input
+                type="number"
+                min={0}
+                value={step.manualGameSeconds ?? ''}
+                onChange={(e) => patch({ manualGameSeconds: parseNum(e.target.value) })}
+                aria-label={`Step ${n} manual seconds`}
+                className={`${inputCls} w-16 tabular-nums`}
+              />
+            </label>
+            <label className="flex items-center gap-1">
+              Builders
+              <input
+                type="number"
+                min={0}
+                value={step.resources.builders ?? ''}
+                onChange={(e) => setResource('builders', e.target.value)}
+                aria-label={`Step ${n} Build`}
+                className={`${inputCls} w-14 tabular-nums`}
+              />
+            </label>
+          </div>
+          <input
+            type="text"
+            value={step.note ?? ''}
+            onChange={(e) => patch({ note: e.target.value || undefined })}
+            placeholder="Optional note"
+            aria-label={`Step ${n} note`}
+            className={`${inputCls} w-full`}
+          />
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="mr-1">TC Events</span>
+            {TC_EVENTS.map(({ value, label }) => {
+              const on = step.tcEvents?.includes(value) ?? false;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggleEvent(value)}
+                  className={`rounded-full px-2.5 py-0.5 transition-colors ${
+                    on
+                      ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/40'
+                      : 'text-zinc-400 ring-1 ring-white/8 hover:bg-white/5'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

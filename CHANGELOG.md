@@ -3,6 +3,7 @@
 All notable changes to `aoe2-overlay` will be documented in this file.
 
 ## [Unreleased]
+- UI/UX Polish & AoE2 Icons: Added 41 AoE2:DE `.webp` game icons (resources, buildings, ages, units, techs, animals, civ emblems), smooth teleprompter step transitions, simplified Studio & Visual Editor cards with collapsible advanced options, Tauri CLI + generated Windows/app icons, and verified `cargo check`.
 - Phase 04: Settings panel (`SettingsPanel`) for step window, game speed, layout, opacity, scale, and hotkeys; keyboard shortcut hook (`useHotkeys`); Tauri v2 native window/click-through backend (`src-tauri/`) and `nativeBridge.ts` with graceful browser fallback.
 - Phase 03: Studio shell (`StudioShell`, `BuildLibrary`), visual block editor (`BuildEditor`, `StepEditorRow`, `IconTokenPicker`) with live civ-adjusted timestamp preview, `RTS_Overlay` JSON importer, and tests.
 - Phase 02: Teleprompter Overlay HUD (`OverlayView`, `StepCard`, `OverlayControls`, `ResourceBar`, `TokenText`), persisted Zustand stores, configurable step window, live game-speed/civ selectors, click-through lock state, and RTL tests.

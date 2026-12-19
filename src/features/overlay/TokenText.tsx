@@ -1,14 +1,16 @@
 import { Fragment } from 'react';
+import { GameIcon } from '@/components/GameIcon';
 import { ICON_TOKENS } from '@/data';
 
 interface TokenTextProps {
   text: string;
   className?: string;
+  iconSize?: 'xs' | 'sm' | 'md';
 }
 
 const TOKEN_REGEX = /(@[a-z_]+)/gi;
 
-export function TokenText({ text, className }: TokenTextProps) {
+export function TokenText({ text, className, iconSize = 'sm' }: TokenTextProps) {
   const parts = text.split(TOKEN_REGEX);
 
   return (
@@ -21,10 +23,10 @@ export function TokenText({ text, className }: TokenTextProps) {
             return (
               <span
                 key={`${key}-${idx}`}
-                className={`mx-0.5 inline-flex items-center gap-0.5 rounded bg-zinc-800/90 px-1 py-0.25 text-[0.92em] font-medium ${meta.colorClass}`}
+                className={`mx-0.5 inline-flex items-center gap-1 rounded-md bg-white/[0.06] px-1.5 py-0.5 align-middle text-[0.92em] font-medium ring-1 ring-white/10 ${meta.colorClass}`}
                 title={meta.label}
               >
-                <span aria-hidden="true">{meta.emoji}</span>
+                <GameIcon src={meta.src} alt={meta.label} size={iconSize} />
                 <span>{meta.label}</span>
               </span>
             );

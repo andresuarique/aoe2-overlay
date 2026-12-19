@@ -20,6 +20,7 @@ export const CIVILIZATIONS: CivilizationProfile[] = [
   {
     id: 'persians',
     name: 'Persians',
+    iconSrc: '/icons/aoe2/civ_persians.webp',
     startingVillagers: 3,
     tcWorkRate: {
       dark: 1.05,
@@ -44,6 +45,7 @@ export const CIVILIZATIONS: CivilizationProfile[] = [
   {
     id: 'malay',
     name: 'Malay',
+    iconSrc: '/icons/aoe2/civ_malay.webp',
     startingVillagers: 3,
     tcWorkRate: STANDARD_WORK_RATE,
     ageUpSpeedMultiplier: 1.66,
@@ -60,6 +62,7 @@ export const CIVILIZATIONS: CivilizationProfile[] = [
   {
     id: 'mayans',
     name: 'Mayans',
+    iconSrc: '/icons/aoe2/civ_mayans.webp',
     startingVillagers: 4,
     tcWorkRate: STANDARD_WORK_RATE,
     ageUpSpeedMultiplier: 1.0,
@@ -76,6 +79,7 @@ export const CIVILIZATIONS: CivilizationProfile[] = [
   {
     id: 'chinese',
     name: 'Chinese',
+    iconSrc: '/icons/aoe2/civ_chinese.webp',
     startingVillagers: 6,
     tcWorkRate: STANDARD_WORK_RATE,
     ageUpSpeedMultiplier: 1.0,
@@ -92,6 +96,7 @@ export const CIVILIZATIONS: CivilizationProfile[] = [
   {
     id: 'goths',
     name: 'Goths',
+    iconSrc: '/icons/aoe2/civ_goths.webp',
     startingVillagers: 3,
     tcWorkRate: STANDARD_WORK_RATE,
     ageUpSpeedMultiplier: 1.0,
