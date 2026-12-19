@@ -3,5 +3,6 @@
 All notable changes to `aoe2-overlay` will be documented in this file.
 
 ## [Unreleased]
+- Phase 02: Teleprompter Overlay HUD (`OverlayView`, `StepCard`, `OverlayControls`, `ResourceBar`, `TokenText`), persisted Zustand stores, configurable step window, live game-speed/civ selectors, click-through lock state, and RTL tests.
 - Phase 01: Project scaffold (Vite + React 19 + TS + Tailwind v4 + Vitest + Zustand), frozen types, 6 civilization timing profiles (including Persians, Malay, Mayans, Chinese, Goths), 3 sample build orders, timing/teleprompter engine, and 18 unit tests.
 - Initial repository setup, technical architecture, GitFlow, and MVP phase plans.
