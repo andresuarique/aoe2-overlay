@@ -1,15 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default capabilities for Studio and Overlay windows",
-  "windows": ["main", "overlay"],
-  "permissions": [
-    "core:default",
-    "core:window:allow-set-ignore-cursor-events",
-    "core:window:allow-set-always-on-top",
-    "core:window:allow-show",
-    "core:window:allow-hide",
-    "core:window:allow-start-dragging",
-    "global-shortcut:default"
-  ]
+  "description": "Minimal capabilities for the Studio window",
+  "windows": ["main"],
+  "permissions": ["core:default"]
 }

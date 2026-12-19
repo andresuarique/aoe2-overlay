@@ -1,3 +1,4 @@
+import { AppSelect } from '@/components/AppSelect';
 import { LOCALE_OPTIONS, useTranslation, type TranslationKey } from '@/i18n';
 import { useSettingsStore } from '@/store';
 import { GAME_SPEED_PRESETS, type HotkeyBindings, type OverlayLayout } from '@/types';
@@ -146,18 +147,17 @@ export function SettingsPanel() {
 
         <Section title={t('settings.appearanceTitle')}>
           <Row label={t('settings.layout')}>
-            <select
-              aria-label={t('settings.layout')}
-              className={inputCls}
+            <AppSelect
+              size="xs"
+              className="w-44"
+              ariaLabel={t('settings.layout')}
               value={s.layout}
-              onChange={(e) => s.setLayout(e.target.value as OverlayLayout)}
-            >
-              {LAYOUTS.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {t(l.labelKey)}
-                </option>
-              ))}
-            </select>
+              onChange={(v) => s.setLayout(v as OverlayLayout)}
+              options={LAYOUTS.map((l) => ({
+                value: l.id,
+                label: t(l.labelKey),
+              }))}
+            />
           </Row>
           <Row label={`${t('settings.opacity')} (${Math.round(s.opacity * 100)}%)`}>
             <input

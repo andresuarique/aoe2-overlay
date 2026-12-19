@@ -5,6 +5,7 @@ import { computeBuildTimeline, getTeleprompterState, realToGameSeconds } from '@
 import { useTranslation } from '@/i18n';
 import {
   closeNativeOverlay,
+  focusNativeStudio,
   getWindowRole,
   isTauriRuntime,
   resizeNativeOverlay,
@@ -149,7 +150,9 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       onScaleChange={(delta) => settings.setScale(scale + delta)}
       onHideOverlay={handleHideOverlay}
       onCycleWindow={cycleWindow}
-      onOpenStudio={onOpenStudio ?? (isTauriRuntime() ? () => void closeNativeOverlay() : undefined)}
+      onOpenStudio={
+        onOpenStudio ?? (isTauriRuntime() ? () => void focusNativeStudio() : undefined)
+      }
     />
   );
 
@@ -199,7 +202,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
   if (!overlay.isVisible) {
     return (
       <span className="inline-block rounded bg-zinc-900/80 px-2 py-0.5 text-[10px] text-zinc-500">
-        {t('overlay.hiddenBadge', { hotkey: 'Alt+H' })}
+        {t('overlay.hiddenBadge', { hotkey: settings.hotkeys.toggleVisibility })}
       </span>
     );
   }
@@ -247,8 +250,8 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
         </>
       )}
       {isLocked && (
-        <span className="self-end rounded bg-zinc-900/80 px-1.5 py-0.5 text-[10px] text-zinc-500">
-          {t('overlay.lockedBadge', { hotkey: 'Alt+L' })}
+        <span className="self-end rounded bg-zinc-900/80 px-1.5 py-0.5 text-[10px] text-amber-300/80">
+          {t('overlay.lockedBadge', { hotkey: settings.hotkeys.toggleLock })}
         </span>
       )}
     </div>
