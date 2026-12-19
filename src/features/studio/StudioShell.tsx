@@ -4,6 +4,7 @@ import { BuildEditor } from '@/features/editor';
 import { OverlayView } from '@/features/overlay';
 import { SettingsPanel } from '@/features/settings';
 import { LOCALE_OPTIONS, useTranslation, type TranslationKey } from '@/i18n';
+import { isTauriRuntime, openNativeOverlay } from '@/lib/nativeBridge';
 import type { Locale } from '@/types';
 import { BuildLibrary } from './BuildLibrary';
 
@@ -29,7 +30,13 @@ export function StudioShell() {
     );
   }
 
-  const launch = () => setMode('overlay');
+  const launch = () => {
+    if (isTauriRuntime()) {
+      void openNativeOverlay();
+    } else {
+      setMode('overlay');
+    }
+  };
 
   return (
     <div className="flex h-full flex-col bg-[#0c0e12] text-zinc-100">

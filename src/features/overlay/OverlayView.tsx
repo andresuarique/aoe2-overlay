@@ -3,7 +3,7 @@ import { GameIcon } from '@/components/GameIcon';
 import { getCivilizationById } from '@/data';
 import { computeBuildTimeline, getTeleprompterState, realToGameSeconds } from '@/engine';
 import { useTranslation } from '@/i18n';
-import { setNativeClickThrough } from '@/lib/nativeBridge';
+import { closeNativeOverlay, isTauriRuntime, setNativeClickThrough } from '@/lib/nativeBridge';
 import { useOverlayHotkeys } from '@/lib/useHotkeys';
 import { useBuildStore, useOverlayStore, useSettingsStore } from '@/store';
 import { OverlayControls } from './OverlayControls';
@@ -58,6 +58,15 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
     void setNativeClickThrough(isLocked);
   }, [isLocked]);
 
+  useEffect(() => {
+    const syncFromStorage = () => {
+      void useBuildStore.persist.rehydrate();
+      void useSettingsStore.persist.rehydrate();
+    };
+    window.addEventListener('storage', syncFromStorage);
+    return () => window.removeEventListener('storage', syncFromStorage);
+  }, []);
+
   const jumpTo = (index: number) => overlay.jumpToStep(index, computedSteps, gameSpeed);
   const cycleWindow = () => {
     const next = (nextStepsCount + 1) % 4;
@@ -83,7 +92,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       onSpeedChange={settings.setGameSpeed}
       onToggleLock={overlay.toggleLocked}
       onCycleWindow={cycleWindow}
-      onOpenStudio={onOpenStudio}
+      onOpenStudio={onOpenStudio ?? (isTauriRuntime() ? () => void closeNativeOverlay() : undefined)}
     />
   );
 
@@ -124,7 +133,10 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       aria-label="Build order overlay"
     >
       {activeBuild && (
-        <div className="flex items-center gap-2 px-1">
+        <div
+          data-tauri-drag-region
+          className="flex cursor-grab select-none items-center gap-2 px-1 active:cursor-grabbing"
+        >
           {activeCiv.iconSrc && <GameIcon src={activeCiv.iconSrc} alt={activeCiv.name} size="md" />}
           <span className="truncate text-xs font-medium text-zinc-300">{activeBuild.name}</span>
         </div>
