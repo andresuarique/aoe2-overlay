@@ -58,7 +58,7 @@ export function ResourceBar({ resources, estimatedVillagers, compact = false }: 
           title="Estimated villager count"
         >
           <GameIcon src="/icons/aoe2/villager.webp" alt="Villagers" size="xs" />
-          <span>~{estimatedVillagers}</span>
+          <span>~{Math.floor(estimatedVillagers)}</span>
         </span>
       )}
     </div>
