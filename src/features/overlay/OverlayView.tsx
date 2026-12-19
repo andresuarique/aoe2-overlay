@@ -30,7 +30,17 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
   const settings = useSettingsStore();
   const { t } = useTranslation();
   const { isRunning, tick, isLocked } = overlay;
-  const { prevStepsCount, nextStepsCount, gameSpeed, layout, opacity, scale, showResourceBar, soundEnabled } = settings;
+  const {
+    prevStepsCount,
+    nextStepsCount,
+    gameSpeed,
+    layout,
+    opacity,
+    scale,
+    showResourceBar,
+    soundEnabled,
+    compactMode,
+  } = settings;
 
   const activeBuild = builds.find((b) => b.id === selectedBuildId) ?? builds[0];
   const activeCiv = getCivilizationById(overlay.selectedCivId);
@@ -120,6 +130,8 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       isRunning={isRunning}
       isLocked={isLocked}
       soundEnabled={soundEnabled}
+      compactMode={compactMode}
+      scale={scale}
       civId={overlay.selectedCivId}
       gameSpeed={gameSpeed}
       prevStepsCount={prevStepsCount}
@@ -133,6 +145,8 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       onSpeedChange={settings.setGameSpeed}
       onToggleLock={overlay.toggleLocked}
       onToggleSound={() => settings.setSoundEnabled(!soundEnabled)}
+      onToggleCompact={() => settings.setCompactMode(!compactMode)}
+      onScaleChange={(delta) => settings.setScale(scale + delta)}
       onHideOverlay={handleHideOverlay}
       onCycleWindow={cycleWindow}
       onOpenStudio={onOpenStudio ?? (isTauriRuntime() ? () => void closeNativeOverlay() : undefined)}
@@ -145,6 +159,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       item={item}
       progress={teleprompter.progress}
       locked={isLocked}
+      compactMode={compactMode}
       onSelectStep={jumpTo}
       className={layout === 'compact-bar' ? 'min-w-[14rem] flex-1' : ''}
     />
@@ -179,7 +194,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
     const observer = new ResizeObserver(syncSize);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [scale, layout, isLocked, prevStepsCount, nextStepsCount, showResourceBar, activeBuild?.id]);
+  }, [scale, layout, isLocked, compactMode, prevStepsCount, nextStepsCount, showResourceBar, activeBuild?.id]);
 
   if (!overlay.isVisible) {
     return (
@@ -193,7 +208,11 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
     <div
       ref={cardRef}
       className={`flex origin-top-left flex-col gap-1.5 rounded-xl bg-zinc-950/92 p-2 text-zinc-100 ring-1 ring-white/10 backdrop-blur-md ${
-        layout === 'compact-bar' ? 'w-max max-w-[920px]' : 'w-[340px]'
+        layout === 'compact-bar'
+          ? 'w-max max-w-[920px]'
+          : compactMode
+            ? 'w-[268px]'
+            : 'w-[340px]'
       }`}
       style={{ opacity, transform: `scale(${scale})` }}
       data-layout={layout}

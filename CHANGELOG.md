@@ -3,6 +3,7 @@
 All notable changes to `aoe2-overlay` will be documented in this file.
 
 ## [Unreleased]
+- Ultra-Compact Mode & Quick Scale Controls: Added an icons-only Ultra-Compact mode (`268px` width, single-row controls, hides redundant icon labels & notes) plus live `-` / `+` scale buttons (`70%–140%`) directly in the overlay with automatic window resizing.
 - No-Scrollbar Overlay & OS-Wide Global Shortcuts: Removed scrollbars inside the floating overlay window (`overlay-mode`) and registered native Windows global shortcuts in `src-tauri/src/shortcuts.rs` (`Alt+Space`, `Alt+Left/Right`, `Alt+Up/Down`, `Alt+L`, `Alt+H`) so controls work even while AoE2 has focus or click-through lock is enabled.
 - Compact Overlay, Hide Button & Sound Cues: Shrunk overlay window (`350x370`), timer, buttons, and step cards; added a direct Hide Overlay button (`EyeOff`) and subtle Web Audio API sound cues (~3s before step change + chime on step change) with mute toggle and Settings control.
 - Community Builds & Enhanced Importer: Preloaded all 9 builds from `builds.json` into `communityBuilds.ts` with 117/118 steps auto-converted to multi-language structured actions (EN/ES/FR/DE), added 10 additional AoE2 icons + Franks/Incas profiles, and upgraded `rtsOverlayImport.ts` to support concatenated multi-JSON imports and structured action parsing.

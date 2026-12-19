@@ -10,13 +10,21 @@ interface StepCardProps {
   /** Progress through the current step, 0..1 */
   progress?: number;
   locked?: boolean;
+  compactMode?: boolean;
   onSelectStep?: (index: number) => void;
   className?: string;
 }
 
 const MOTION = 'transition-all duration-300 ease-out animate-step-enter';
 
-export function StepCard({ item, progress = 0, locked = false, onSelectStep, className = '' }: StepCardProps) {
+export function StepCard({
+  item,
+  progress = 0,
+  locked = false,
+  compactMode = false,
+  onSelectStep,
+  className = '',
+}: StepCardProps) {
   const { t } = useTranslation();
   const { computed, role, secondsUntilStart } = item;
   const { step, index, startGameSeconds } = computed;
@@ -47,7 +55,12 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
       >
         <Check size={11} className="shrink-0 text-emerald-400" aria-hidden="true" />
         <span className="num text-zinc-500">{formatGameTime(startGameSeconds)}</span>
-        <StepInstruction step={step} iconSize="xs" className="min-w-0 flex-nowrap truncate text-zinc-300" />
+        <StepInstruction
+          step={step}
+          iconSize="xs"
+          iconsOnly={compactMode}
+          className="min-w-0 flex-nowrap truncate text-zinc-300"
+        />
       </div>
     );
   }
@@ -56,15 +69,22 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
     return (
       <div
         {...rootProps}
-        className={`${MOTION} rounded-lg bg-zinc-900/95 px-2.5 py-2 ring-1 ring-amber-400/55 shadow-md shadow-black/40 ${base} ${className}`}
+        className={`${MOTION} rounded-lg bg-zinc-900/95 ${
+          compactMode ? 'px-2 py-1.5' : 'px-2.5 py-2'
+        } ring-1 ring-amber-400/55 shadow-md shadow-black/40 ${base} ${className}`}
       >
         <div className="mb-1 flex items-center gap-1.5 text-[11px] text-zinc-400">
           <GameIcon src={AGE_ICON_SRC[step.age]} alt={step.age} size="xs" />
           <span className="num font-semibold text-amber-300">#{index + 1}</span>
           <span className="num ml-auto">{formatGameTime(startGameSeconds)}</span>
         </div>
-        <StepInstruction step={step} iconSize="xs" className="text-[13px] leading-snug text-zinc-50" />
-        {step.note && <p className="mt-1 text-[11px] leading-snug text-zinc-400">{step.note}</p>}
+        <StepInstruction
+          step={step}
+          iconSize={compactMode ? 'sm' : 'xs'}
+          iconsOnly={compactMode}
+          className={compactMode ? 'text-xs leading-snug text-zinc-50' : 'text-[13px] leading-snug text-zinc-50'}
+        />
+        {!compactMode && step.note && <p className="mt-1 text-[11px] leading-snug text-zinc-400">{step.note}</p>}
         <div
           className="mt-2 h-1 w-full overflow-hidden rounded-full bg-zinc-800"
           role="progressbar"
@@ -94,7 +114,7 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
           {t('overlay.nextIn', { time: formatGameTime(secondsUntilStart) })}
         </span>
       </div>
-      <StepInstruction step={step} iconSize="xs" className="text-zinc-200" />
+      <StepInstruction step={step} iconSize="xs" iconsOnly={compactMode} className="text-zinc-200" />
     </div>
   );
 }
