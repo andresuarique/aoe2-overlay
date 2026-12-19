@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import { getCivilizationById } from '@/data';
 import { computeBuildTimeline, getTeleprompterState, realToGameSeconds } from '@/engine';
+import { setNativeClickThrough } from '@/lib/nativeBridge';
+import { useOverlayHotkeys } from '@/lib/useHotkeys';
 import { useBuildStore, useOverlayStore, useSettingsStore } from '@/store';
 import { OverlayControls } from './OverlayControls';
 import { ResourceBar } from './ResourceBar';
@@ -47,6 +49,11 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
     activeCiv,
   );
   const activeStep = computedSteps[teleprompter.activeIndex];
+
+  useOverlayHotkeys(computedSteps);
+  useEffect(() => {
+    void setNativeClickThrough(isLocked);
+  }, [isLocked]);
 
   const jumpTo = (index: number) => overlay.jumpToStep(index, computedSteps, gameSpeed);
   const cycleWindow = () => {
@@ -97,6 +104,14 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
         compact={layout !== 'vertical-teleprompter'}
       />
     ) : null;
+
+  if (!overlay.isVisible) {
+    return (
+      <span className="inline-block rounded bg-zinc-900/80 px-2 py-0.5 text-[10px] text-zinc-500">
+        Overlay hidden (Alt+H)
+      </span>
+    );
+  }
 
   return (
     <div
