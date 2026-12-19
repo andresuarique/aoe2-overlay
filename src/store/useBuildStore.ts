@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { SAMPLE_BUILDS } from '@/data';
+import { COMMUNITY_BUILDS, SAMPLE_BUILDS } from '@/data';
 import type { BuildOrder } from '@/types';
+
+const INITIAL_BUILDS: BuildOrder[] = [...SAMPLE_BUILDS, ...COMMUNITY_BUILDS];
 
 interface BuildState {
   builds: BuildOrder[];
@@ -17,8 +19,8 @@ interface BuildState {
 export const useBuildStore = create<BuildState>()(
   persist(
     (set, get) => ({
-      builds: SAMPLE_BUILDS,
-      selectedBuildId: SAMPLE_BUILDS[0]?.id ?? '',
+      builds: INITIAL_BUILDS,
+      selectedBuildId: INITIAL_BUILDS[0]?.id ?? '',
       selectBuild: (id) => set({ selectedBuildId: id }),
       addBuild: (build) =>
         set((state) => ({
@@ -61,12 +63,12 @@ export const useBuildStore = create<BuildState>()(
       },
       resetSampleBuilds: () =>
         set({
-          builds: SAMPLE_BUILDS,
-          selectedBuildId: SAMPLE_BUILDS[0]?.id ?? '',
+          builds: INITIAL_BUILDS,
+          selectedBuildId: INITIAL_BUILDS[0]?.id ?? '',
         }),
     }),
     {
-      name: 'aoe2-overlay-builds-v2',
+      name: 'aoe2-overlay-builds-v3',
     },
   ),
 );

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Copy, Play, Plus, Search, Trash2, Upload } from 'lucide-react';
 import { AppSelect } from '@/components/AppSelect';
 import { CIVILIZATIONS, getCivilizationById } from '@/data';
-import { importBuildOrderJson } from '@/engine';
+import { importMultipleBuildOrderJson } from '@/engine';
 import { useTranslation } from '@/i18n';
 import { useBuildStore, useOverlayStore } from '@/store';
 import type { BuildOrder } from '@/types';
@@ -60,8 +60,10 @@ export function BuildLibrary({ onLaunchOverlay }: BuildLibraryProps) {
 
   const handleImport = () => {
     try {
-      const imported = importBuildOrderJson(importText);
-      addBuild(imported);
+      const importedList = importMultipleBuildOrderJson(importText);
+      for (const imported of [...importedList].reverse()) {
+        addBuild(imported);
+      }
       setImportText('');
       setImportError(null);
       setImportOpen(false);
