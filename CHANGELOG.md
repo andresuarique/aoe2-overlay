@@ -3,6 +3,7 @@
 All notable changes to `aoe2-overlay` will be documented in this file.
 
 ## [Unreleased]
+- Structured Actions & Custom Dropdowns: Added selectable, auto-translated step actions (`Send`, `Build`, `Queue`, `Lure`, `Research`, `Advance`, `Train`, `Move`, `Seed`) + localized AoE2 icon labels across EN/ES/FR/DE while keeping optional free text, and replaced all native `<select>` elements with custom dark `AppSelect` dropdowns featuring AoE2 icons.
 - Multi-language support (i18n): Added English, Spanish (`es`), French (`fr`), and German (`de`) dictionaries with 100% key parity, persisted `locale` setting, and quick language switchers in Studio header and Settings.
 - UI/UX Polish & AoE2 Icons: Added 41 AoE2:DE `.webp` game icons (resources, buildings, ages, units, techs, animals, civ emblems), smooth teleprompter step transitions, simplified Studio & Visual Editor cards with collapsible advanced options, Tauri CLI + generated Windows/app icons, and verified `cargo check`.
 - Phase 04: Settings panel (`SettingsPanel`) for step window, game speed, layout, opacity, scale, and hotkeys; keyboard shortcut hook (`useHotkeys`); Tauri v2 native window/click-through backend (`src-tauri/`) and `nativeBridge.ts` with graceful browser fallback.

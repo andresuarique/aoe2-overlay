@@ -55,8 +55,24 @@ describe('OverlayView', () => {
       return Number(match?.[1]) * 60 + Number(match?.[2]);
     };
     const generic = countdown();
-    fireEvent.change(screen.getByLabelText('Civilization'), { target: { value: 'persians' } });
+    fireEvent.click(screen.getByRole('combobox', { name: 'Civilization' }));
+    fireEvent.click(screen.getByText('Persians'));
     expect(countdown()).toBeLessThan(generic);
+  });
+
+  it('translates structured actions live when the locale changes', () => {
+    render(<OverlayView />);
+    expect(screen.getAllByText('Send').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Build').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Sheep').length).toBeGreaterThan(0);
+
+    act(() => {
+      useSettingsStore.getState().setLocale('es');
+    });
+    expect(screen.getAllByText('Enviar').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Construir').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Ovejas').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Sheep')).toBeNull();
   });
 
   it('advances the clock with +5s and the active step with Next step', () => {

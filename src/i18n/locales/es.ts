@@ -41,6 +41,21 @@ export const es: TranslationDict = {
   'editor.age': 'Edad',
   'editor.tcEvents': 'Eventos TC',
   'editor.builders': 'Constr.',
+  'editor.addAction': 'Agregar acción',
+  'editor.customText': 'Texto libre (opcional)',
+
+  // Action Verbs (Structured Steps)
+  'action.send': 'Enviar',
+  'action.build': 'Construir',
+  'action.queue': 'Encolar',
+  'action.lure': 'Traer',
+  'action.research': 'Investigar',
+  'action.advance': 'Subir a',
+  'action.train': 'Crear',
+  'action.move': 'Mover',
+  'action.seed': 'Sembrar',
+  'action.to': 'a',
+  'action.with': 'con',
 
   // Icon Categories
   'icons.all': 'Todos',

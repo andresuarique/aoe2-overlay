@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Copy, Play, Plus, Search, Trash2, Upload } from 'lucide-react';
+import { AppSelect } from '@/components/AppSelect';
 import { CIVILIZATIONS, getCivilizationById } from '@/data';
 import { importBuildOrderJson } from '@/engine';
 import { useTranslation } from '@/i18n';
@@ -151,19 +152,16 @@ export function BuildLibrary({ onLaunchOverlay }: BuildLibraryProps) {
             className="w-full rounded border border-zinc-800 bg-zinc-900 py-1.5 pl-8 pr-2.5 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-amber-500 focus:outline-none"
           />
         </div>
-        <select
+        <AppSelect
+          className="w-full"
           value={civFilter}
-          onChange={(e) => setCivFilter(e.target.value)}
-          aria-label="Filter by civilization"
-          className="w-full rounded border border-zinc-800 bg-zinc-900 px-2 py-1 text-xs text-zinc-200 focus:border-amber-500 focus:outline-none"
-        >
-          <option value="all">{t('library.allCivs')}</option>
-          {CIVILIZATIONS.map((civ) => (
-            <option key={civ.id} value={civ.id}>
-              {civ.name}
-            </option>
-          ))}
-        </select>
+          onChange={setCivFilter}
+          ariaLabel="Filter by civilization"
+          options={[
+            { value: 'all', label: t('library.allCivs') },
+            ...CIVILIZATIONS.map((civ) => ({ value: civ.id, label: civ.name, iconSrc: civ.iconSrc })),
+          ]}
+        />
       </div>
 
       <div className="flex-1 space-y-1.5 overflow-y-auto p-2.5">

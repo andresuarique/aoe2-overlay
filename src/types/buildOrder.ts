@@ -2,6 +2,28 @@ export type Age = 'dark' | 'feudal' | 'castle' | 'imperial';
 
 export type TcEvent = 'loom' | 'feudal_age' | 'castle_age' | 'imperial_age';
 
+export type ActionVerb =
+  | 'send'
+  | 'build'
+  | 'queue'
+  | 'lure'
+  | 'research'
+  | 'advance'
+  | 'train'
+  | 'move'
+  | 'seed';
+
+export interface StepAction {
+  id: string;
+  verb: ActionVerb;
+  /** Optional quantity, e.g. 6 villagers or 2 houses */
+  count?: number;
+  /** Icon key from ICON_TOKENS (without @), e.g. 'sheep', 'wood', 'house', 'boar' */
+  target?: string;
+  /** Optional secondary icon key (e.g. 'lumber_camp' or 'mill') */
+  withTarget?: string;
+}
+
 export interface ResourceDistribution {
   food?: number;
   wood?: number;
@@ -13,7 +35,9 @@ export interface ResourceDistribution {
 export interface BuildStep {
   id: string;
   age: Age;
-  /** Short instruction supporting icon tokens like @food, @wood, @villager */
+  /** Structured, auto-translated actions (optional) */
+  actions?: StepAction[];
+  /** Free-text instruction supporting icon tokens like @food, @wood, @villager */
   instruction: string;
   /** Optional secondary tip */
   note?: string;

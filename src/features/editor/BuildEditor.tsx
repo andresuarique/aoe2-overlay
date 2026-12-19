@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Download, Play, Plus } from 'lucide-react';
-import { GameIcon } from '@/components/GameIcon';
+import { AppSelect } from '@/components/AppSelect';
 import { CIVILIZATIONS, getCivilizationById } from '@/data';
 import { computeBuildTimeline } from '@/engine';
 import { useTranslation } from '@/i18n';
@@ -14,6 +14,12 @@ interface BuildEditorProps {
 
 const inputCls =
   'rounded-md border border-white/8 bg-zinc-950 px-2 py-1 text-xs text-zinc-100 focus:border-amber-400/60 focus:outline-none';
+
+const civOptions = CIVILIZATIONS.map((civ) => ({
+  value: civ.id,
+  label: civ.name,
+  iconSrc: civ.iconSrc,
+}));
 
 export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
   const builds = useBuildStore((s) => s.builds);
@@ -119,34 +125,25 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-2 text-[11px] text-zinc-500">
             <label className="flex items-center gap-1.5">
               {t('editor.recommendedCiv')}
-              <select
+              <AppSelect
+                size="xs"
+                className="w-44"
                 value={build.recommendedCivId}
-                onChange={(e) => save({ recommendedCivId: e.target.value })}
-                aria-label="Recommended civilization"
-                className={inputCls}
-              >
-                {CIVILIZATIONS.map((civ) => (
-                  <option key={civ.id} value={civ.id}>
-                    {civ.name}
-                  </option>
-                ))}
-              </select>
+                onChange={(v) => save({ recommendedCivId: v })}
+                ariaLabel="Recommended civilization"
+                options={civOptions}
+              />
             </label>
             <label className="flex items-center gap-1.5">
               {t('editor.previewCiv')}
-              {previewCiv.iconSrc && <GameIcon src={previewCiv.iconSrc} alt={previewCiv.name} size="md" />}
-              <select
+              <AppSelect
+                size="xs"
+                className="w-44"
                 value={previewCivId}
-                onChange={(e) => setPreviewByBuild((p) => ({ ...p, [build.id]: e.target.value }))}
-                aria-label="Preview civilization"
-                className={inputCls}
-              >
-                {CIVILIZATIONS.map((civ) => (
-                  <option key={civ.id} value={civ.id}>
-                    {civ.name}
-                  </option>
-                ))}
-              </select>
+                onChange={(v) => setPreviewByBuild((p) => ({ ...p, [build.id]: v }))}
+                ariaLabel="Preview civilization"
+                options={civOptions}
+              />
             </label>
             <label className="flex min-w-40 flex-1 items-center gap-1.5">
               {t('editor.tagsPlaceholder').split(' ')[0]}

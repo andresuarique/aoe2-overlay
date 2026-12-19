@@ -39,6 +39,21 @@ export const en = {
   'editor.age': 'Age',
   'editor.tcEvents': 'TC Events',
   'editor.builders': 'Builders',
+  'editor.addAction': 'Add Action',
+  'editor.customText': 'Free text (optional)',
+
+  // Action Verbs (Structured Steps)
+  'action.send': 'Send',
+  'action.build': 'Build',
+  'action.queue': 'Queue',
+  'action.lure': 'Lure',
+  'action.research': 'Research',
+  'action.advance': 'Advance to',
+  'action.train': 'Train',
+  'action.move': 'Move',
+  'action.seed': 'Seed',
+  'action.to': 'to',
+  'action.with': 'with',
 
   // Icon Categories
   'icons.all': 'All',

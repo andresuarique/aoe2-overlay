@@ -8,6 +8,7 @@ import {
   SlidersHorizontal,
   Unlock,
 } from 'lucide-react';
+import { AppSelect } from '@/components/AppSelect';
 import { CIVILIZATIONS } from '@/data';
 import { formatGameTime } from '@/engine';
 import { useTranslation } from '@/i18n';
@@ -35,8 +36,6 @@ interface OverlayControlsProps {
 
 const BTN =
   'inline-flex h-7 items-center justify-center gap-1 rounded-md px-1.5 text-xs text-zinc-300 transition-colors hover:bg-white/10 hover:text-zinc-50';
-const SELECT =
-  'h-6 rounded-md bg-white/5 px-1.5 text-[11px] text-zinc-300 ring-1 ring-white/10 focus:outline-none focus:ring-amber-400/60';
 
 export function OverlayControls(props: OverlayControlsProps) {
   const { isRunning, isLocked } = props;
@@ -90,30 +89,29 @@ export function OverlayControls(props: OverlayControlsProps) {
       </div>
       {!isLocked && (
         <div className="flex flex-wrap items-center gap-1.5 border-t border-white/5 pt-1.5">
-          <select
-            className={SELECT}
-            aria-label="Civilization"
+          <AppSelect
+            size="xs"
+            className="w-40"
+            ariaLabel="Civilization"
             value={props.civId}
-            onChange={(e) => props.onCivChange(e.target.value)}
-          >
-            {CIVILIZATIONS.map((civ) => (
-              <option key={civ.id} value={civ.id}>
-                {civ.name}
-              </option>
-            ))}
-          </select>
-          <select
-            className={SELECT}
-            aria-label="Game speed"
-            value={props.gameSpeed}
-            onChange={(e) => props.onSpeedChange(Number(e.target.value))}
-          >
-            {GAME_SPEED_PRESETS.map((preset) => (
-              <option key={preset.value} value={preset.value}>
-                {preset.label}
-              </option>
-            ))}
-          </select>
+            onChange={props.onCivChange}
+            options={CIVILIZATIONS.map((civ) => ({
+              value: civ.id,
+              label: civ.name,
+              iconSrc: civ.iconSrc,
+            }))}
+          />
+          <AppSelect
+            size="xs"
+            className="w-24"
+            ariaLabel="Game speed"
+            value={String(props.gameSpeed)}
+            onChange={(v) => props.onSpeedChange(Number(v))}
+            options={GAME_SPEED_PRESETS.map((preset) => ({
+              value: String(preset.value),
+              label: preset.label,
+            }))}
+          />
           {props.onCycleWindow && (
             <button
               type="button"
