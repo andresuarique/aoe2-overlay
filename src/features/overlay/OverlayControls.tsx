@@ -33,42 +33,61 @@ interface OverlayControlsProps {
 }
 
 const BTN =
-  'inline-flex h-7 items-center justify-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-1.5 text-xs text-zinc-200 hover:border-zinc-500 hover:bg-zinc-800';
+  'inline-flex h-7 items-center justify-center gap-1 rounded-md px-1.5 text-xs text-zinc-300 transition-colors hover:bg-white/10 hover:text-zinc-50';
 const SELECT =
-  'h-7 rounded border border-zinc-700 bg-zinc-900 px-1 text-xs text-zinc-200 focus:border-amber-500 focus:outline-none';
+  'h-6 rounded-md bg-white/5 px-1.5 text-[11px] text-zinc-300 ring-1 ring-white/10 focus:outline-none focus:ring-amber-400/60';
 
 export function OverlayControls(props: OverlayControlsProps) {
   const { isRunning, isLocked } = props;
   return (
-    <div className="flex flex-wrap items-center gap-1.5 rounded border border-zinc-800 bg-zinc-950/90 p-1.5">
-      <span className="num min-w-[3.5rem] text-center text-lg font-bold text-amber-400" aria-label="Game clock">
-        {formatGameTime(props.gameSeconds)}
-      </span>
-      <button
-        type="button"
-        className={BTN}
-        aria-label={isRunning ? 'Pause timer' : 'Play timer'}
-        onClick={props.onToggleRunning}
-      >
-        {isRunning ? <Pause size={14} /> : <Play size={14} />}
-      </button>
-      <button type="button" className={BTN} aria-label="Reset timer" onClick={props.onReset}>
-        <RotateCcw size={14} />
-      </button>
+    <div className="flex flex-col gap-1.5 rounded-xl bg-zinc-950/90 px-2 py-1.5 ring-1 ring-white/10 backdrop-blur-md">
+      <div className="flex flex-wrap items-center gap-1">
+        <span
+          className="num min-w-[3.5rem] px-1 text-center text-lg font-semibold text-amber-300"
+          aria-label="Game clock"
+        >
+          {formatGameTime(props.gameSeconds)}
+        </span>
+        <button
+          type="button"
+          className={BTN}
+          aria-label={isRunning ? 'Pause timer' : 'Play timer'}
+          onClick={props.onToggleRunning}
+        >
+          {isRunning ? <Pause size={15} /> : <Play size={15} />}
+        </button>
+        <button type="button" className={BTN} aria-label="Reset timer" onClick={props.onReset}>
+          <RotateCcw size={14} />
+        </button>
+        {!isLocked && (
+          <>
+            <span className="mx-0.5 h-4 w-px bg-white/10" aria-hidden="true" />
+            <button type="button" className={BTN} aria-label="Prev step" onClick={props.onPrevStep}>
+              <ChevronLeft size={15} />
+            </button>
+            <button type="button" className={BTN} aria-label="Next step" onClick={props.onNextStep}>
+              <ChevronRight size={15} />
+            </button>
+            <button type="button" className={`${BTN} num`} onClick={() => props.onNudge(-5)}>
+              -5s
+            </button>
+            <button type="button" className={`${BTN} num`} onClick={() => props.onNudge(5)}>
+              +5s
+            </button>
+          </>
+        )}
+        <button
+          type="button"
+          className={`${BTN} ml-auto ${isLocked ? 'text-amber-300' : ''}`}
+          aria-label="Toggle click-through lock"
+          onClick={props.onToggleLock}
+        >
+          {isLocked ? <Lock size={14} /> : <Unlock size={14} />}
+          <span>{isLocked ? 'Locked' : 'Unlocked'}</span>
+        </button>
+      </div>
       {!isLocked && (
-        <>
-          <button type="button" className={BTN} aria-label="Prev step" onClick={props.onPrevStep}>
-            <ChevronLeft size={14} />
-          </button>
-          <button type="button" className={BTN} aria-label="Next step" onClick={props.onNextStep}>
-            <ChevronRight size={14} />
-          </button>
-          <button type="button" className={`${BTN} num`} onClick={() => props.onNudge(-5)}>
-            -5s
-          </button>
-          <button type="button" className={`${BTN} num`} onClick={() => props.onNudge(5)}>
-            +5s
-          </button>
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-white/5 pt-1.5">
           <select
             className={SELECT}
             aria-label="Civilization"
@@ -96,30 +115,27 @@ export function OverlayControls(props: OverlayControlsProps) {
           {props.onCycleWindow && (
             <button
               type="button"
-              className={`${BTN} num`}
+              className={`${BTN} num h-6 bg-white/5 text-[11px] ring-1 ring-white/10`}
               aria-label="Cycle visible steps window"
-              title="Visible steps (past/next)"
+              title="Visible steps (past-current-next)"
               onClick={props.onCycleWindow}
             >
-              {props.prevStepsCount ?? 0}/{props.nextStepsCount ?? 0}
+              {props.prevStepsCount ?? 0}-1-{props.nextStepsCount ?? 0}
             </button>
           )}
           {props.onOpenStudio && (
-            <button type="button" className={BTN} aria-label="Open studio" onClick={props.onOpenStudio}>
-              <SlidersHorizontal size={14} />
+            <button
+              type="button"
+              className={`${BTN} ml-auto h-6`}
+              aria-label="Open studio"
+              onClick={props.onOpenStudio}
+            >
+              <SlidersHorizontal size={13} />
+              <span>Studio</span>
             </button>
           )}
-        </>
+        </div>
       )}
-      <button
-        type="button"
-        className={`${BTN} ml-auto ${isLocked ? 'border-amber-500/70 text-amber-400' : ''}`}
-        aria-label="Toggle click-through lock"
-        onClick={props.onToggleLock}
-      >
-        {isLocked ? <Lock size={14} /> : <Unlock size={14} />}
-        <span>{isLocked ? 'Locked' : 'Unlocked'}</span>
-      </button>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { GameIcon } from '@/components/GameIcon';
 import { getCivilizationById } from '@/data';
 import { computeBuildTimeline, getTeleprompterState, realToGameSeconds } from '@/engine';
 import { setNativeClickThrough } from '@/lib/nativeBridge';
@@ -115,11 +116,17 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
 
   return (
     <div
-      className="flex w-full max-w-xl flex-col gap-1.5 origin-top-left rounded-md bg-zinc-950/60 p-2 text-zinc-100"
+      className="flex w-full max-w-xl origin-top-left flex-col gap-2 rounded-xl bg-zinc-950/90 p-2.5 text-zinc-100 ring-1 ring-white/10 backdrop-blur-md"
       style={{ opacity, transform: `scale(${scale})` }}
       data-layout={layout}
       aria-label="Build order overlay"
     >
+      {activeBuild && (
+        <div className="flex items-center gap-2 px-1">
+          {activeCiv.iconSrc && <GameIcon src={activeCiv.iconSrc} alt={activeCiv.name} size="md" />}
+          <span className="truncate text-xs font-medium text-zinc-300">{activeBuild.name}</span>
+        </div>
+      )}
       {layout === 'minimal-card' ? (
         <>
           {currentItem && renderCard(currentItem)}
@@ -135,7 +142,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       ) : (
         <>
           {controls}
-          <div className="flex flex-col gap-1.5">{teleprompter.items.map(renderCard)}</div>
+          <div className="flex flex-col gap-2">{teleprompter.items.map(renderCard)}</div>
           {resourceBar}
         </>
       )}

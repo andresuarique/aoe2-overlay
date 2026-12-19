@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Download, Play, Plus } from 'lucide-react';
+import { GameIcon } from '@/components/GameIcon';
 import { CIVILIZATIONS, getCivilizationById } from '@/data';
 import { computeBuildTimeline } from '@/engine';
 import { useBuildStore, useOverlayStore } from '@/store';
@@ -11,7 +12,7 @@ interface BuildEditorProps {
 }
 
 const inputCls =
-  'rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-100 focus:border-amber-500 focus:outline-none';
+  'rounded-md border border-white/8 bg-zinc-950 px-2 py-1 text-xs text-zinc-100 focus:border-amber-400/60 focus:outline-none';
 
 export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
   const builds = useBuildStore((s) => s.builds);
@@ -84,78 +85,84 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
   };
 
   return (
-    <section className="flex h-full min-w-0 flex-1 flex-col" aria-label="Build editor">
-      <div className="flex flex-wrap items-end gap-3 border-b border-zinc-800 bg-zinc-950/90 p-3">
-        <label className="flex min-w-48 flex-1 flex-col gap-1 text-[11px] text-zinc-400">
-          Build name
-          <input
-            type="text"
-            value={build.name}
-            onChange={(e) => save({ name: e.target.value })}
-            aria-label="Build name"
-            className={inputCls}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
-          Recommended Civ
-          <select
-            value={build.recommendedCivId}
-            onChange={(e) => save({ recommendedCivId: e.target.value })}
-            aria-label="Recommended civilization"
-            className={inputCls}
-          >
-            {CIVILIZATIONS.map((civ) => (
-              <option key={civ.id} value={civ.id}>
-                {civ.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex min-w-40 flex-col gap-1 text-[11px] text-zinc-400">
-          Tags
-          <input
-            type="text"
-            value={tagsText}
-            onChange={(e) => commitTags(e.target.value)}
-            placeholder="fast-castle, archers"
-            aria-label="Tags"
-            className={inputCls}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
-          Preview Civ
-          <select
-            value={previewCivId}
-            onChange={(e) => setPreviewByBuild((p) => ({ ...p, [build.id]: e.target.value }))}
-            aria-label="Preview civilization"
-            className={inputCls}
-          >
-            {CIVILIZATIONS.map((civ) => (
-              <option key={civ.id} value={civ.id}>
-                {civ.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="button"
-          onClick={handleExport}
-          className="inline-flex items-center gap-1 rounded border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 hover:bg-zinc-800"
-        >
-          <Download className="h-3.5 w-3.5" />
-          {copied ? 'Copied!' : 'Export JSON'}
-        </button>
-        <button
-          type="button"
-          onClick={handleLaunch}
-          className="inline-flex items-center gap-1 rounded bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
-        >
-          <Play className="h-3.5 w-3.5" />
-          Launch Overlay
-        </button>
+    <section className="flex h-full min-w-0 flex-1 flex-col bg-[#0c0e12]" aria-label="Build editor">
+      <div className="border-b border-white/8 px-4 py-4">
+        <div className="mx-auto max-w-3xl space-y-3">
+          <div className="flex items-center gap-3">
+            <input
+              type="text"
+              value={build.name}
+              onChange={(e) => save({ name: e.target.value })}
+              aria-label="Build name"
+              placeholder="Untitled build"
+              className="min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-xl font-semibold text-zinc-50 placeholder:text-zinc-600 hover:bg-white/5 focus:border-amber-400/50 focus:bg-zinc-950 focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={handleExport}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:bg-white/5"
+            >
+              <Download className="h-3.5 w-3.5" />
+              {copied ? 'Copied!' : 'Export JSON'}
+            </button>
+            <button
+              type="button"
+              onClick={handleLaunch}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
+            >
+              <Play className="h-3.5 w-3.5" />
+              Launch Overlay
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-2 text-[11px] text-zinc-500">
+            <label className="flex items-center gap-1.5">
+              Recommended Civ
+              <select
+                value={build.recommendedCivId}
+                onChange={(e) => save({ recommendedCivId: e.target.value })}
+                aria-label="Recommended civilization"
+                className={inputCls}
+              >
+                {CIVILIZATIONS.map((civ) => (
+                  <option key={civ.id} value={civ.id}>
+                    {civ.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-1.5">
+              Preview Civ
+              {previewCiv.iconSrc && <GameIcon src={previewCiv.iconSrc} alt={previewCiv.name} size="md" />}
+              <select
+                value={previewCivId}
+                onChange={(e) => setPreviewByBuild((p) => ({ ...p, [build.id]: e.target.value }))}
+                aria-label="Preview civilization"
+                className={inputCls}
+              >
+                {CIVILIZATIONS.map((civ) => (
+                  <option key={civ.id} value={civ.id}>
+                    {civ.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex min-w-40 flex-1 items-center gap-1.5">
+              Tags
+              <input
+                type="text"
+                value={tagsText}
+                onChange={(e) => commitTags(e.target.value)}
+                placeholder="fast-castle, archers"
+                aria-label="Tags"
+                className={`${inputCls} flex-1`}
+              />
+            </label>
+          </div>
+        </div>
       </div>
 
-      <div className="flex-1 space-y-2 overflow-y-auto p-3">
+      <div className="flex-1 overflow-y-auto px-4 py-5">
+        <div className="mx-auto max-w-3xl space-y-3">
         {computed.map((item, idx) => (
           <StepEditorRow
             key={item.step.id}
@@ -170,11 +177,12 @@ export function BuildEditor({ onLaunchOverlay }: BuildEditorProps) {
         <button
           type="button"
           onClick={addStep}
-          className="inline-flex w-full items-center justify-center gap-1 rounded border border-dashed border-zinc-700 py-2 text-xs text-zinc-300 hover:border-amber-500 hover:text-amber-300"
+          className="inline-flex w-full items-center justify-center gap-1 rounded-xl border border-dashed border-white/15 py-3 text-xs text-zinc-400 transition-colors hover:border-amber-400/60 hover:text-amber-300"
         >
           <Plus className="h-3.5 w-3.5" />
           Add Step
         </button>
+        </div>
       </div>
     </section>
   );
