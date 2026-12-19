@@ -38,3 +38,13 @@ export async function setNativeClickThrough(locked: boolean): Promise<void> {
     // Graceful fallback when running outside Tauri
   }
 }
+
+export async function resizeNativeOverlay(width: number, height: number): Promise<void> {
+  if (!isTauriRuntime()) return;
+  try {
+    const { invoke } = await import('@tauri-apps/api/core');
+    await invoke('resize_overlay_window', { width, height });
+  } catch {
+    // Graceful fallback when running outside Tauri
+  }
+}

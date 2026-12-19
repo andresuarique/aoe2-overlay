@@ -13,6 +13,7 @@ pub fn run() {
             window_manager::open_overlay_window,
             window_manager::close_overlay_window,
             window_manager::set_overlay_click_through,
+            window_manager::resize_overlay_window,
         ])
         .run(tauri::generate_context!())
         .expect("error while running AoE2 Overlay");

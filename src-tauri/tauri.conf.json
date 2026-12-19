@@ -24,16 +24,17 @@
         "label": "overlay",
         "title": "AoE2 Overlay HUD",
         "url": "/?window=overlay",
-        "width": 356,
-        "height": 440,
+        "width": 348,
+        "height": 300,
         "x": 20,
         "y": 72,
         "visible": false,
         "decorations": false,
         "transparent": true,
+        "shadow": false,
         "alwaysOnTop": true,
         "skipTaskbar": true,
-        "resizable": true
+        "resizable": false
       }
     ],
     "security": {

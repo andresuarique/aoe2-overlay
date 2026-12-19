@@ -18,7 +18,7 @@ export function App() {
 
   if (isOverlay) {
     return (
-      <div className="h-full w-full overflow-hidden p-1">
+      <div className="w-fit overflow-hidden">
         <OverlayView />
       </div>
     );

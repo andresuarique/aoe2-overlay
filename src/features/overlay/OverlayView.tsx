@@ -3,7 +3,13 @@ import { GameIcon } from '@/components/GameIcon';
 import { getCivilizationById } from '@/data';
 import { computeBuildTimeline, getTeleprompterState, realToGameSeconds } from '@/engine';
 import { useTranslation } from '@/i18n';
-import { closeNativeOverlay, isTauriRuntime, setNativeClickThrough } from '@/lib/nativeBridge';
+import {
+  closeNativeOverlay,
+  getWindowRole,
+  isTauriRuntime,
+  resizeNativeOverlay,
+  setNativeClickThrough,
+} from '@/lib/nativeBridge';
 import { playStepApproachingCue, playStepChangeCue } from '@/lib/soundCue';
 import { useOverlayHotkeys } from '@/lib/useHotkeys';
 import { useBuildStore, useOverlayStore, useSettingsStore } from '@/store';
@@ -154,6 +160,27 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       />
     ) : null;
 
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isTauriRuntime() || getWindowRole() !== 'overlay') return;
+    const el = cardRef.current;
+    if (!el) return;
+
+    const syncSize = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        void resizeNativeOverlay(Math.ceil(rect.width) + 2, Math.ceil(rect.height) + 2);
+      }
+    };
+
+    syncSize();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(syncSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [scale, layout, isLocked, prevStepsCount, nextStepsCount, showResourceBar, activeBuild?.id]);
+
   if (!overlay.isVisible) {
     return (
       <span className="inline-block rounded bg-zinc-900/80 px-2 py-0.5 text-[10px] text-zinc-500">
@@ -164,7 +191,10 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
 
   return (
     <div
-      className="flex w-full max-w-[340px] origin-top-left flex-col gap-1.5 rounded-xl bg-zinc-950/90 p-2 text-zinc-100 ring-1 ring-white/10 backdrop-blur-md"
+      ref={cardRef}
+      className={`flex origin-top-left flex-col gap-1.5 rounded-xl bg-zinc-950/92 p-2 text-zinc-100 ring-1 ring-white/10 backdrop-blur-md ${
+        layout === 'compact-bar' ? 'w-max max-w-[920px]' : 'w-[340px]'
+      }`}
       style={{ opacity, transform: `scale(${scale})` }}
       data-layout={layout}
       aria-label="Build order overlay"
