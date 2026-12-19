@@ -189,6 +189,14 @@ export function SettingsPanel() {
               onChange={(e) => s.setShowResourceBar(e.target.checked)}
             />
           </Row>
+          <Row label={t('settings.soundEnabled')}>
+            <input
+              type="checkbox"
+              aria-label={t('settings.soundEnabled')}
+              checked={s.soundEnabled}
+              onChange={(e) => s.setSoundEnabled(e.target.checked)}
+            />
+          </Row>
         </Section>
 
         <Section title={t('settings.hotkeysTitle')}>

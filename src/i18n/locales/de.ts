@@ -80,6 +80,8 @@ export const de: TranslationDict = {
   'overlay.noTargets': 'Keine Ressourcenzielwerte',
   'overlay.vilsShort': 'Dorf.',
   'overlay.emptyBuild': 'Keine Build Order ausgewählt.',
+  'overlay.hideOverlay': 'Overlay ausblenden',
+  'overlay.toggleSound': 'Ton ein- / ausschalten',
 
   // Settings Panel
   'settings.title': 'Overlay-Einstellungen',
@@ -99,6 +101,7 @@ export const de: TranslationDict = {
   'settings.opacity': 'Deckkraft',
   'settings.scale': 'UI-Skalierung',
   'settings.showResourceBar': 'Fixierte Ressourcenleiste anzeigen',
+  'settings.soundEnabled': 'Dezenten Signalton vor und beim Schrittwechsel abspielen',
   'settings.hotkeysTitle': 'Globale Hotkeys',
   'settings.hotkey.toggleTimer': 'Timer Start / Pause',
   'settings.hotkey.nextStep': 'Nächster Schritt',

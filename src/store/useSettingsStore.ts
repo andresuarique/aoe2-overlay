@@ -17,6 +17,7 @@ interface SettingsState extends OverlaySettings {
   setOpacity: (opacity: number) => void;
   setScale: (scale: number) => void;
   setShowResourceBar: (show: boolean) => void;
+  setSoundEnabled: (enabled: boolean) => void;
   setHotkey: (key: keyof HotkeyBindings, shortcut: string) => void;
   resetSettings: () => void;
 }
@@ -35,6 +36,7 @@ export const useSettingsStore = create<SettingsState>()(
       setOpacity: (opacity) => set({ opacity: clamp(opacity, 0.25, 1.0) }),
       setScale: (scale) => set({ scale: clamp(scale, 0.75, 1.5) }),
       setShowResourceBar: (showResourceBar) => set({ showResourceBar }),
+      setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
       setHotkey: (key, shortcut) =>
         set((state) => ({
           hotkeys: { ...state.hotkeys, [key]: shortcut },
