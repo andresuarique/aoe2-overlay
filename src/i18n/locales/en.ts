@@ -80,6 +80,9 @@ export const en = {
   'overlay.emptyBuild': 'No build order selected.',
   'overlay.hideOverlay': 'Hide overlay',
   'overlay.toggleSound': 'Toggle step sound',
+  'overlay.compactMode': 'Toggle ultra-compact mode (icons only)',
+  'overlay.scaleDown': 'Decrease overlay size',
+  'overlay.scaleUp': 'Increase overlay size',
 
   // Settings Panel
   'settings.title': 'Overlay Settings',
@@ -100,6 +103,7 @@ export const en = {
   'settings.scale': 'UI Scale',
   'settings.showResourceBar': 'Show pinned resource bar',
   'settings.soundEnabled': 'Play subtle sound cue before and on step change',
+  'settings.compactMode': 'Ultra-compact mode (icons only, single-row controls)',
   'settings.hotkeysTitle': 'Global Hotkeys',
   'settings.hotkey.toggleTimer': 'Play / Pause Timer',
   'settings.hotkey.nextStep': 'Next Step',

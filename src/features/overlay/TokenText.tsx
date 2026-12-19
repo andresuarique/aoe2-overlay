@@ -7,11 +7,12 @@ interface TokenTextProps {
   text: string;
   className?: string;
   iconSize?: 'xs' | 'sm' | 'md';
+  iconsOnly?: boolean;
 }
 
 const TOKEN_REGEX = /(@[a-z_]+)/gi;
 
-export function TokenText({ text, className, iconSize = 'sm' }: TokenTextProps) {
+export function TokenText({ text, className, iconSize = 'sm', iconsOnly = false }: TokenTextProps) {
   const { locale } = useTranslation();
   const parts = text.split(TOKEN_REGEX);
 
@@ -30,7 +31,7 @@ export function TokenText({ text, className, iconSize = 'sm' }: TokenTextProps) 
                 title={label}
               >
                 <GameIcon src={meta.src} alt={label} size={iconSize} />
-                <span>{label}</span>
+                {!iconsOnly && <span>{label}</span>}
               </span>
             );
           }

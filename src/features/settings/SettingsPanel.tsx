@@ -197,6 +197,14 @@ export function SettingsPanel() {
               onChange={(e) => s.setSoundEnabled(e.target.checked)}
             />
           </Row>
+          <Row label={t('settings.compactMode')}>
+            <input
+              type="checkbox"
+              aria-label={t('settings.compactMode')}
+              checked={s.compactMode}
+              onChange={(e) => s.setCompactMode(e.target.checked)}
+            />
+          </Row>
         </Section>
 
         <Section title={t('settings.hotkeysTitle')}>

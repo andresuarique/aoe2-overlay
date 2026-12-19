@@ -18,6 +18,7 @@ interface SettingsState extends OverlaySettings {
   setScale: (scale: number) => void;
   setShowResourceBar: (show: boolean) => void;
   setSoundEnabled: (enabled: boolean) => void;
+  setCompactMode: (compact: boolean) => void;
   setHotkey: (key: keyof HotkeyBindings, shortcut: string) => void;
   resetSettings: () => void;
 }
@@ -34,9 +35,10 @@ export const useSettingsStore = create<SettingsState>()(
       setGameSpeed: (speed) => set({ gameSpeed: clamp(Number(speed) || 1.7, 0.5, 4.0) }),
       setLayout: (layout) => set({ layout }),
       setOpacity: (opacity) => set({ opacity: clamp(opacity, 0.25, 1.0) }),
-      setScale: (scale) => set({ scale: clamp(scale, 0.75, 1.5) }),
+      setScale: (scale) => set({ scale: clamp(Math.round(scale * 100) / 100, 0.7, 1.4) }),
       setShowResourceBar: (showResourceBar) => set({ showResourceBar }),
       setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
+      setCompactMode: (compactMode) => set({ compactMode }),
       setHotkey: (key, shortcut) =>
         set((state) => ({
           hotkeys: { ...state.hotkeys, [key]: shortcut },

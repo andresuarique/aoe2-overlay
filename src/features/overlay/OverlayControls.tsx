@@ -3,8 +3,12 @@ import {
   ChevronRight,
   EyeOff,
   Lock,
+  Maximize2,
+  Minimize2,
+  Minus,
   Pause,
   Play,
+  Plus,
   RotateCcw,
   SlidersHorizontal,
   Unlock,
@@ -22,6 +26,8 @@ interface OverlayControlsProps {
   isRunning: boolean;
   isLocked: boolean;
   soundEnabled: boolean;
+  compactMode: boolean;
+  scale: number;
   civId: string;
   gameSpeed: number;
   prevStepsCount?: number;
@@ -35,6 +41,8 @@ interface OverlayControlsProps {
   onSpeedChange: (speed: number) => void;
   onToggleLock: () => void;
   onToggleSound: () => void;
+  onToggleCompact: () => void;
+  onScaleChange: (delta: number) => void;
   onHideOverlay: () => void;
   onCycleWindow?: () => void;
   onOpenStudio?: () => void;
@@ -44,7 +52,7 @@ const BTN =
   'inline-flex h-6 items-center justify-center gap-0.5 rounded px-1 text-[11px] text-zinc-300 transition-colors hover:bg-white/10 hover:text-zinc-50';
 
 export function OverlayControls(props: OverlayControlsProps) {
-  const { isRunning, isLocked, soundEnabled } = props;
+  const { isRunning, isLocked, soundEnabled, compactMode, scale } = props;
   const { t } = useTranslation();
 
   return (
@@ -86,15 +94,26 @@ export function OverlayControls(props: OverlayControlsProps) {
         )}
         <div className="ml-auto flex items-center gap-0.5">
           {!isLocked && (
-            <button
-              type="button"
-              className={`${BTN} ${soundEnabled ? 'text-zinc-300' : 'text-zinc-500'}`}
-              aria-label="Toggle step sound"
-              title={t('overlay.toggleSound')}
-              onClick={props.onToggleSound}
-            >
-              {soundEnabled ? <Volume2 size={12} /> : <VolumeX size={12} />}
-            </button>
+            <>
+              <button
+                type="button"
+                className={`${BTN} ${compactMode ? 'text-amber-300' : 'text-zinc-400'}`}
+                aria-label="Toggle compact mode"
+                title={t('overlay.compactMode')}
+                onClick={props.onToggleCompact}
+              >
+                {compactMode ? <Maximize2 size={11} /> : <Minimize2 size={11} />}
+              </button>
+              <button
+                type="button"
+                className={`${BTN} ${soundEnabled ? 'text-zinc-300' : 'text-zinc-500'}`}
+                aria-label="Toggle step sound"
+                title={t('overlay.toggleSound')}
+                onClick={props.onToggleSound}
+              >
+                {soundEnabled ? <Volume2 size={12} /> : <VolumeX size={12} />}
+              </button>
+            </>
           )}
           <button
             type="button"
@@ -119,11 +138,11 @@ export function OverlayControls(props: OverlayControlsProps) {
         </div>
       </div>
 
-      {!isLocked && (
+      {!isLocked && !compactMode && (
         <div className="flex flex-wrap items-center gap-1 border-t border-white/5 pt-1">
           <AppSelect
             size="xs"
-            className="w-32"
+            className="w-28"
             ariaLabel="Civilization"
             value={props.civId}
             onChange={props.onCivChange}
@@ -135,7 +154,7 @@ export function OverlayControls(props: OverlayControlsProps) {
           />
           <AppSelect
             size="xs"
-            className="w-20"
+            className="w-16"
             ariaLabel="Game speed"
             value={String(props.gameSpeed)}
             onChange={(v) => props.onSpeedChange(Number(v))}
@@ -144,6 +163,27 @@ export function OverlayControls(props: OverlayControlsProps) {
               label: `${preset.value.toFixed(1)}x`,
             }))}
           />
+          <div className="inline-flex items-center rounded bg-white/5 ring-1 ring-white/10">
+            <button
+              type="button"
+              className="inline-flex h-5 items-center px-1 text-zinc-300 hover:bg-white/10 hover:text-white"
+              aria-label="Decrease overlay size"
+              title={`${t('overlay.scaleDown')} (${Math.round(scale * 100)}%)`}
+              onClick={() => props.onScaleChange(-0.1)}
+            >
+              <Minus size={10} />
+            </button>
+            <span className="num px-1 text-[10px] text-zinc-400">{Math.round(scale * 100)}%</span>
+            <button
+              type="button"
+              className="inline-flex h-5 items-center px-1 text-zinc-300 hover:bg-white/10 hover:text-white"
+              aria-label="Increase overlay size"
+              title={`${t('overlay.scaleUp')} (${Math.round(scale * 100)}%)`}
+              onClick={() => props.onScaleChange(0.1)}
+            >
+              <Plus size={10} />
+            </button>
+          </div>
           {props.onCycleWindow && (
             <button
               type="button"

@@ -82,6 +82,9 @@ export const de: TranslationDict = {
   'overlay.emptyBuild': 'Keine Build Order ausgewählt.',
   'overlay.hideOverlay': 'Overlay ausblenden',
   'overlay.toggleSound': 'Ton ein- / ausschalten',
+  'overlay.compactMode': 'Ultra-Kompaktmodus (nur Symbole)',
+  'overlay.scaleDown': 'Overlay verkleinern',
+  'overlay.scaleUp': 'Overlay vergrößern',
 
   // Settings Panel
   'settings.title': 'Overlay-Einstellungen',
@@ -102,6 +105,7 @@ export const de: TranslationDict = {
   'settings.scale': 'UI-Skalierung',
   'settings.showResourceBar': 'Fixierte Ressourcenleiste anzeigen',
   'settings.soundEnabled': 'Dezenten Signalton vor und beim Schrittwechsel abspielen',
+  'settings.compactMode': 'Ultra-Kompaktmodus (nur Symbole, einzeilige Steuerung)',
   'settings.hotkeysTitle': 'Globale Hotkeys',
   'settings.hotkey.toggleTimer': 'Timer Start / Pause',
   'settings.hotkey.nextStep': 'Nächster Schritt',

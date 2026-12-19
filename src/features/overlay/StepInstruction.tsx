@@ -8,11 +8,20 @@ interface StepInstructionProps {
   step: Pick<BuildStep, 'actions' | 'instruction'>;
   className?: string;
   iconSize?: 'xs' | 'sm' | 'md';
+  iconsOnly?: boolean;
 }
 
 const VERBS_WITH_TO: Set<ActionVerb> = new Set(['send', 'move']);
 
-function ActionChip({ action, iconSize }: { action: StepAction; iconSize: 'xs' | 'sm' | 'md' }) {
+function ActionChip({
+  action,
+  iconSize,
+  iconsOnly,
+}: {
+  action: StepAction;
+  iconSize: 'xs' | 'sm' | 'md';
+  iconsOnly: boolean;
+}) {
   const { t, locale } = useTranslation();
   const verbLabel = t(`action.${action.verb}` as TranslationKey);
   const targetMeta = action.target ? ICON_TOKENS[action.target] : undefined;
@@ -32,27 +41,31 @@ function ActionChip({ action, iconSize }: { action: StepAction; iconSize: 'xs' |
           {action.count}
         </span>
       )}
-      {VERBS_WITH_TO.has(action.verb) && targetMeta && (
+      {!iconsOnly && VERBS_WITH_TO.has(action.verb) && targetMeta && (
         <span className="text-zinc-400">{t('action.to')}</span>
       )}
       {targetMeta && targetLabel && (
         <span
-          className={`inline-flex items-center gap-1 rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[0.92em] font-medium ring-1 ring-white/10 ${targetMeta.colorClass}`}
+          className={`inline-flex items-center gap-1 rounded-md bg-white/[0.06] ${
+            iconsOnly ? 'p-0.5' : 'px-1.5 py-0.5'
+          } text-[0.92em] font-medium ring-1 ring-white/10 ${targetMeta.colorClass}`}
           title={targetLabel}
         >
           <GameIcon src={targetMeta.src} alt={targetLabel} size={iconSize} />
-          <span>{targetLabel}</span>
+          {!iconsOnly && <span>{targetLabel}</span>}
         </span>
       )}
       {withMeta && withLabel && (
         <>
-          <span className="text-zinc-400">{t('action.with')}</span>
+          {!iconsOnly && <span className="text-zinc-400">{t('action.with')}</span>}
           <span
-            className={`inline-flex items-center gap-1 rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[0.92em] font-medium ring-1 ring-white/10 ${withMeta.colorClass}`}
+            className={`inline-flex items-center gap-1 rounded-md bg-white/[0.06] ${
+              iconsOnly ? 'p-0.5' : 'px-1.5 py-0.5'
+            } text-[0.92em] font-medium ring-1 ring-white/10 ${withMeta.colorClass}`}
             title={withLabel}
           >
             <GameIcon src={withMeta.src} alt={withLabel} size={iconSize} />
-            <span>{withLabel}</span>
+            {!iconsOnly && <span>{withLabel}</span>}
           </span>
         </>
       )}
@@ -60,26 +73,38 @@ function ActionChip({ action, iconSize }: { action: StepAction; iconSize: 'xs' |
   );
 }
 
-export function StepInstruction({ step, className = '', iconSize = 'sm' }: StepInstructionProps) {
+export function StepInstruction({
+  step,
+  className = '',
+  iconSize = 'sm',
+  iconsOnly = false,
+}: StepInstructionProps) {
   const hasActions = Array.isArray(step.actions) && step.actions.length > 0;
   const hasText = step.instruction.trim().length > 0;
 
   if (!hasActions) {
-    return <TokenText text={step.instruction} className={className} iconSize={iconSize} />;
+    return (
+      <TokenText
+        text={step.instruction}
+        className={className}
+        iconSize={iconSize}
+        iconsOnly={iconsOnly}
+      />
+    );
   }
 
   return (
-    <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 ${className}`}>
       {step.actions!.map((action, idx) => (
-        <span key={action.id} className="inline-flex items-center gap-2">
+        <span key={action.id} className="inline-flex items-center gap-1.5">
           {idx > 0 && <span className="text-zinc-600">•</span>}
-          <ActionChip action={action} iconSize={iconSize} />
+          <ActionChip action={action} iconSize={iconSize} iconsOnly={iconsOnly} />
         </span>
       ))}
       {hasText && (
-        <span className="inline-flex items-center gap-2 text-zinc-300">
+        <span className="inline-flex items-center gap-1.5 text-zinc-300">
           <span className="text-zinc-600">•</span>
-          <TokenText text={step.instruction} iconSize={iconSize} />
+          <TokenText text={step.instruction} iconSize={iconSize} iconsOnly={iconsOnly} />
         </span>
       )}
     </div>
