@@ -54,6 +54,7 @@ scripts/run-claude.mjs
 *.sw?
 
 # Logs & caches
+*.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

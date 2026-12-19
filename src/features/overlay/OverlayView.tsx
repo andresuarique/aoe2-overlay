@@ -1,0 +1,134 @@
+import { useEffect, useMemo } from 'react';
+import { getCivilizationById } from '@/data';
+import { computeBuildTimeline, getTeleprompterState, realToGameSeconds } from '@/engine';
+import { useBuildStore, useOverlayStore, useSettingsStore } from '@/store';
+import { OverlayControls } from './OverlayControls';
+import { ResourceBar } from './ResourceBar';
+import { StepCard } from './StepCard';
+
+interface OverlayViewProps {
+  onOpenStudio?: () => void;
+}
+
+const TICK_MS = 100;
+
+export function OverlayView({ onOpenStudio }: OverlayViewProps) {
+  const builds = useBuildStore((s) => s.builds);
+  const selectedBuildId = useBuildStore((s) => s.selectedBuildId);
+  const overlay = useOverlayStore();
+  const settings = useSettingsStore();
+  const { isRunning, tick, isLocked } = overlay;
+  const { prevStepsCount, nextStepsCount, gameSpeed, layout, opacity, scale, showResourceBar } = settings;
+
+  const activeBuild = builds.find((b) => b.id === selectedBuildId) ?? builds[0];
+  const activeCiv = getCivilizationById(overlay.selectedCivId);
+
+  useEffect(() => {
+    if (!isRunning) return;
+    let last = performance.now();
+    const id = setInterval(() => {
+      const now = performance.now();
+      tick((now - last) / 1000);
+      last = now;
+    }, TICK_MS);
+    return () => clearInterval(id);
+  }, [isRunning, tick]);
+
+  const computedSteps = useMemo(
+    () => computeBuildTimeline(activeBuild?.steps ?? [], activeCiv),
+    [activeBuild, activeCiv],
+  );
+  const gameSeconds = realToGameSeconds(overlay.realElapsedSeconds, gameSpeed, overlay.manualOffsetSeconds);
+  const teleprompter = getTeleprompterState(
+    computedSteps,
+    gameSeconds,
+    prevStepsCount,
+    nextStepsCount,
+    activeCiv,
+  );
+  const activeStep = computedSteps[teleprompter.activeIndex];
+
+  const jumpTo = (index: number) => overlay.jumpToStep(index, computedSteps, gameSpeed);
+  const cycleWindow = () => {
+    const next = (nextStepsCount + 1) % 4;
+    settings.setNextStepsCount(next);
+    settings.setPrevStepsCount(Math.min(1, next));
+  };
+
+  const controls = (
+    <OverlayControls
+      gameSeconds={gameSeconds}
+      isRunning={isRunning}
+      isLocked={isLocked}
+      civId={overlay.selectedCivId}
+      gameSpeed={gameSpeed}
+      prevStepsCount={prevStepsCount}
+      nextStepsCount={nextStepsCount}
+      onToggleRunning={overlay.toggleRunning}
+      onReset={overlay.resetTimer}
+      onPrevStep={() => jumpTo(teleprompter.activeIndex - 1)}
+      onNextStep={() => jumpTo(teleprompter.activeIndex + 1)}
+      onNudge={overlay.nudgeGameSeconds}
+      onCivChange={overlay.setSelectedCivId}
+      onSpeedChange={settings.setGameSpeed}
+      onToggleLock={overlay.toggleLocked}
+      onCycleWindow={cycleWindow}
+      onOpenStudio={onOpenStudio}
+    />
+  );
+
+  const renderCard = (item: (typeof teleprompter.items)[number]) => (
+    <StepCard
+      key={item.computed.step.id}
+      item={item}
+      progress={teleprompter.progress}
+      locked={isLocked}
+      onSelectStep={jumpTo}
+      className={layout === 'compact-bar' ? 'min-w-[14rem] flex-1' : ''}
+    />
+  );
+
+  const currentItem = teleprompter.items.find((i) => i.role === 'current');
+  const resourceBar =
+    showResourceBar && activeStep ? (
+      <ResourceBar
+        resources={activeStep.step.resources}
+        estimatedVillagers={teleprompter.estimatedVillagers}
+        compact={layout !== 'vertical-teleprompter'}
+      />
+    ) : null;
+
+  return (
+    <div
+      className="flex w-full max-w-xl flex-col gap-1.5 origin-top-left rounded-md bg-zinc-950/60 p-2 text-zinc-100"
+      style={{ opacity, transform: `scale(${scale})` }}
+      data-layout={layout}
+      aria-label="Build order overlay"
+    >
+      {layout === 'minimal-card' ? (
+        <>
+          {currentItem && renderCard(currentItem)}
+          {resourceBar}
+          {controls}
+        </>
+      ) : layout === 'compact-bar' ? (
+        <>
+          {controls}
+          <div className="flex flex-row items-stretch gap-1.5">{teleprompter.items.map(renderCard)}</div>
+          {resourceBar}
+        </>
+      ) : (
+        <>
+          {controls}
+          <div className="flex flex-col gap-1.5">{teleprompter.items.map(renderCard)}</div>
+          {resourceBar}
+        </>
+      )}
+      {isLocked && (
+        <span className="self-end rounded bg-zinc-900/80 px-1.5 py-0.5 text-[10px] text-zinc-500">
+          Locked (Alt+L)
+        </span>
+      )}
+    </div>
+  );
+}

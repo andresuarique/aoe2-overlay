@@ -1,0 +1,40 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import { DEFAULT_SETTINGS, type HotkeyBindings, type OverlayLayout, type OverlaySettings } from '@/types';
+
+interface SettingsState extends OverlaySettings {
+  setPrevStepsCount: (count: number) => void;
+  setNextStepsCount: (count: number) => void;
+  setGameSpeed: (speed: number) => void;
+  setLayout: (layout: OverlayLayout) => void;
+  setOpacity: (opacity: number) => void;
+  setScale: (scale: number) => void;
+  setShowResourceBar: (show: boolean) => void;
+  setHotkey: (key: keyof HotkeyBindings, shortcut: string) => void;
+  resetSettings: () => void;
+}
+
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+export const useSettingsStore = create<SettingsState>()(
+  persist(
+    (set) => ({
+      ...DEFAULT_SETTINGS,
+      setPrevStepsCount: (count) => set({ prevStepsCount: clamp(Math.round(count), 0, 5) }),
+      setNextStepsCount: (count) => set({ nextStepsCount: clamp(Math.round(count), 0, 5) }),
+      setGameSpeed: (speed) => set({ gameSpeed: clamp(Number(speed) || 1.7, 0.5, 4.0) }),
+      setLayout: (layout) => set({ layout }),
+      setOpacity: (opacity) => set({ opacity: clamp(opacity, 0.25, 1.0) }),
+      setScale: (scale) => set({ scale: clamp(scale, 0.75, 1.5) }),
+      setShowResourceBar: (showResourceBar) => set({ showResourceBar }),
+      setHotkey: (key, shortcut) =>
+        set((state) => ({
+          hotkeys: { ...state.hotkeys, [key]: shortcut },
+        })),
+      resetSettings: () => set({ ...DEFAULT_SETTINGS }),
+    }),
+    {
+      name: 'aoe2-overlay-settings-v1',
+    },
+  ),
+);
