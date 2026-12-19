@@ -78,6 +78,8 @@ export const en = {
   'overlay.noTargets': 'No resource targets',
   'overlay.vilsShort': 'vils',
   'overlay.emptyBuild': 'No build order selected.',
+  'overlay.hideOverlay': 'Hide overlay',
+  'overlay.toggleSound': 'Toggle step sound',
 
   // Settings Panel
   'settings.title': 'Overlay Settings',
@@ -97,6 +99,7 @@ export const en = {
   'settings.opacity': 'Opacity',
   'settings.scale': 'UI Scale',
   'settings.showResourceBar': 'Show pinned resource bar',
+  'settings.soundEnabled': 'Play subtle sound cue before and on step change',
   'settings.hotkeysTitle': 'Global Hotkeys',
   'settings.hotkey.toggleTimer': 'Play / Pause Timer',
   'settings.hotkey.nextStep': 'Next Step',

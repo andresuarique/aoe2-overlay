@@ -22,6 +22,7 @@ export interface OverlaySettings {
   opacity: number;
   scale: number;
   showResourceBar: boolean;
+  soundEnabled: boolean;
   hotkeys: HotkeyBindings;
 }
 
@@ -41,6 +42,7 @@ export const DEFAULT_SETTINGS: OverlaySettings = {
   opacity: 0.88,
   scale: 1.0,
   showResourceBar: true,
+  soundEnabled: true,
   hotkeys: {
     toggleTimer: 'Alt+Space',
     nextStep: 'Alt+ArrowRight',

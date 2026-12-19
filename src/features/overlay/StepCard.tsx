@@ -43,9 +43,9 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
     return (
       <div
         {...rootProps}
-        className={`${MOTION} flex items-center gap-2 rounded-lg px-2.5 py-1 text-xs opacity-45 hover:opacity-75 ${base} ${className}`}
+        className={`${MOTION} flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] opacity-45 hover:opacity-75 ${base} ${className}`}
       >
-        <Check size={12} className="shrink-0 text-emerald-400" aria-hidden="true" />
+        <Check size={11} className="shrink-0 text-emerald-400" aria-hidden="true" />
         <span className="num text-zinc-500">{formatGameTime(startGameSeconds)}</span>
         <StepInstruction step={step} iconSize="xs" className="min-w-0 flex-nowrap truncate text-zinc-300" />
       </div>
@@ -56,17 +56,17 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
     return (
       <div
         {...rootProps}
-        className={`${MOTION} rounded-xl bg-zinc-900/95 px-3.5 py-3 ring-1 ring-amber-400/55 shadow-lg shadow-black/40 ${base} ${className}`}
+        className={`${MOTION} rounded-lg bg-zinc-900/95 px-2.5 py-2 ring-1 ring-amber-400/55 shadow-md shadow-black/40 ${base} ${className}`}
       >
-        <div className="mb-1.5 flex items-center gap-2 text-xs text-zinc-400">
+        <div className="mb-1 flex items-center gap-1.5 text-[11px] text-zinc-400">
           <GameIcon src={AGE_ICON_SRC[step.age]} alt={step.age} size="xs" />
-          <span className="num font-semibold text-amber-300">Step {index + 1}</span>
+          <span className="num font-semibold text-amber-300">#{index + 1}</span>
           <span className="num ml-auto">{formatGameTime(startGameSeconds)}</span>
         </div>
-        <StepInstruction step={step} className="text-[15px] leading-snug text-zinc-50" />
-        {step.note && <p className="mt-1.5 text-xs text-zinc-400">{step.note}</p>}
+        <StepInstruction step={step} iconSize="xs" className="text-[13px] leading-snug text-zinc-50" />
+        {step.note && <p className="mt-1 text-[11px] leading-snug text-zinc-400">{step.note}</p>}
         <div
-          className="mt-3 h-1 w-full overflow-hidden rounded-full bg-zinc-800"
+          className="mt-2 h-1 w-full overflow-hidden rounded-full bg-zinc-800"
           role="progressbar"
           aria-label="Step progress"
           aria-valuemin={0}
@@ -85,12 +85,12 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
   return (
     <div
       {...rootProps}
-      className={`${MOTION} rounded-xl bg-zinc-900/55 px-3 py-2 text-sm opacity-85 ring-1 ring-white/5 hover:opacity-100 ${base} ${className}`}
+      className={`${MOTION} rounded-lg bg-zinc-900/55 px-2.5 py-1.5 text-xs opacity-85 ring-1 ring-white/5 hover:opacity-100 ${base} ${className}`}
     >
-      <div className="mb-1 flex items-center gap-2 text-[11px] text-zinc-400">
+      <div className="mb-0.5 flex items-center gap-1.5 text-[10px] text-zinc-400">
         <GameIcon src={AGE_ICON_SRC[step.age]} alt={step.age} size="xs" />
         <span className="num font-semibold">#{index + 1}</span>
-        <span className="num rounded-full bg-sky-400/10 px-2 py-0.5 text-sky-300">
+        <span className="num rounded-full bg-sky-400/10 px-1.5 py-0.25 text-sky-300">
           {t('overlay.nextIn', { time: formatGameTime(secondsUntilStart) })}
         </span>
       </div>

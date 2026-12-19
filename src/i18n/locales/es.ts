@@ -80,6 +80,8 @@ export const es: TranslationDict = {
   'overlay.noTargets': 'Sin objetivos de recursos',
   'overlay.vilsShort': 'ald.',
   'overlay.emptyBuild': 'No hay ningún build order seleccionado.',
+  'overlay.hideOverlay': 'Ocultar overlay',
+  'overlay.toggleSound': 'Activar / silenciar sonido',
 
   // Settings Panel
   'settings.title': 'Ajustes del Overlay',
@@ -99,6 +101,7 @@ export const es: TranslationDict = {
   'settings.opacity': 'Opacidad',
   'settings.scale': 'Escala de interfaz',
   'settings.showResourceBar': 'Mostrar barra fija de recursos',
+  'settings.soundEnabled': 'Reproducir sonido sutil antes y al cambiar de paso',
   'settings.hotkeysTitle': 'Atajos globales',
   'settings.hotkey.toggleTimer': 'Iniciar / Pausar reloj',
   'settings.hotkey.nextStep': 'Paso siguiente',

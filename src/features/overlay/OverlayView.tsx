@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { GameIcon } from '@/components/GameIcon';
 import { getCivilizationById } from '@/data';
 import { computeBuildTimeline, getTeleprompterState, realToGameSeconds } from '@/engine';
 import { useTranslation } from '@/i18n';
 import { closeNativeOverlay, isTauriRuntime, setNativeClickThrough } from '@/lib/nativeBridge';
+import { playStepApproachingCue, playStepChangeCue } from '@/lib/soundCue';
 import { useOverlayHotkeys } from '@/lib/useHotkeys';
 import { useBuildStore, useOverlayStore, useSettingsStore } from '@/store';
 import { OverlayControls } from './OverlayControls';
@@ -23,7 +24,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
   const settings = useSettingsStore();
   const { t } = useTranslation();
   const { isRunning, tick, isLocked } = overlay;
-  const { prevStepsCount, nextStepsCount, gameSpeed, layout, opacity, scale, showResourceBar } = settings;
+  const { prevStepsCount, nextStepsCount, gameSpeed, layout, opacity, scale, showResourceBar, soundEnabled } = settings;
 
   const activeBuild = builds.find((b) => b.id === selectedBuildId) ?? builds[0];
   const activeCiv = getCivilizationById(overlay.selectedCivId);
@@ -74,11 +75,45 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
     settings.setPrevStepsCount(Math.min(1, next));
   };
 
+  const prevActiveIndexRef = useRef<number>(teleprompter.activeIndex);
+  const warnedForStepRef = useRef<number>(-1);
+
+  useEffect(() => {
+    const prevIdx = prevActiveIndexRef.current;
+    prevActiveIndexRef.current = teleprompter.activeIndex;
+    if (isRunning && soundEnabled && teleprompter.activeIndex > prevIdx) {
+      playStepChangeCue();
+    }
+  }, [teleprompter.activeIndex, isRunning, soundEnabled]);
+
+  const nextUpcoming = teleprompter.items.find((i) => i.role === 'upcoming');
+  useEffect(() => {
+    if (!isRunning || !soundEnabled || !nextUpcoming) return;
+    const nextIdx = nextUpcoming.computed.index;
+    if (
+      nextUpcoming.secondsUntilStart > 0 &&
+      nextUpcoming.secondsUntilStart <= 3 &&
+      warnedForStepRef.current !== nextIdx
+    ) {
+      warnedForStepRef.current = nextIdx;
+      playStepApproachingCue();
+    }
+  }, [isRunning, soundEnabled, nextUpcoming]);
+
+  const handleHideOverlay = () => {
+    if (isTauriRuntime()) {
+      void closeNativeOverlay();
+    } else {
+      overlay.toggleVisible();
+    }
+  };
+
   const controls = (
     <OverlayControls
       gameSeconds={gameSeconds}
       isRunning={isRunning}
       isLocked={isLocked}
+      soundEnabled={soundEnabled}
       civId={overlay.selectedCivId}
       gameSpeed={gameSpeed}
       prevStepsCount={prevStepsCount}
@@ -91,6 +126,8 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
       onCivChange={overlay.setSelectedCivId}
       onSpeedChange={settings.setGameSpeed}
       onToggleLock={overlay.toggleLocked}
+      onToggleSound={() => settings.setSoundEnabled(!soundEnabled)}
+      onHideOverlay={handleHideOverlay}
       onCycleWindow={cycleWindow}
       onOpenStudio={onOpenStudio ?? (isTauriRuntime() ? () => void closeNativeOverlay() : undefined)}
     />
@@ -127,7 +164,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
 
   return (
     <div
-      className="flex w-full max-w-xl origin-top-left flex-col gap-2 rounded-xl bg-zinc-950/90 p-2.5 text-zinc-100 ring-1 ring-white/10 backdrop-blur-md"
+      className="flex w-full max-w-[340px] origin-top-left flex-col gap-1.5 rounded-xl bg-zinc-950/90 p-2 text-zinc-100 ring-1 ring-white/10 backdrop-blur-md"
       style={{ opacity, transform: `scale(${scale})` }}
       data-layout={layout}
       aria-label="Build order overlay"
