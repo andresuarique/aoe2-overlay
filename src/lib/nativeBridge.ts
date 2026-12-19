@@ -29,6 +29,16 @@ export async function closeNativeOverlay(): Promise<void> {
   }
 }
 
+export async function focusNativeStudio(): Promise<void> {
+  if (!isTauriRuntime()) return;
+  try {
+    const { invoke } = await import('@tauri-apps/api/core');
+    await invoke('focus_studio_window');
+  } catch {
+    // Graceful fallback when running outside Tauri
+  }
+}
+
 export async function setNativeClickThrough(locked: boolean): Promise<void> {
   if (!isTauriRuntime()) return;
   try {

@@ -276,7 +276,13 @@ function parseNoteToActions(
   return { actions: [], remainingText: normalized.replace(/@builder/g, 'Build') };
 }
 
+const MAX_IMPORT_BYTES = 512 * 1024;
+const MAX_STEPS_PER_BUILD = 200;
+
 function splitConcatenatedJson(raw: string): unknown[] {
+  if (raw.length > MAX_IMPORT_BYTES) {
+    throw new Error('JSON input is too large (maximum 512 KB).');
+  }
   const trimmed = raw.trim();
   if (!trimmed) throw new Error('Invalid JSON format.');
   try {
@@ -325,12 +331,38 @@ function convertSingleObject(parsed: unknown, seedIndex: number): BuildOrder {
   const obj = parsed as Record<string, unknown>;
 
   if (typeof obj.name === 'string' && Array.isArray(obj.steps) && obj.steps.length > 0) {
-    const native = obj as unknown as BuildOrder;
+    const rawSteps = obj.steps.slice(0, MAX_STEPS_PER_BUILD);
+    const sanitizedSteps: BuildStep[] = rawSteps.map((s, idx) => {
+      const rec = (s && typeof s === 'object' ? s : {}) as Record<string, unknown>;
+      return {
+        id: `imp-step-${Date.now()}-${seedIndex}-${idx}`,
+        age: parseAge(typeof rec.age === 'string' || typeof rec.age === 'number' ? rec.age : 'dark'),
+        instruction: typeof rec.instruction === 'string' ? rec.instruction.slice(0, 400) : '',
+        note: typeof rec.note === 'string' ? rec.note.slice(0, 400) : undefined,
+        actions: Array.isArray(rec.actions) ? (rec.actions as StepAction[]) : undefined,
+        resources: mapResources(rec.resources as RtsOverlayStep['resources']),
+        targetVillagers:
+          typeof rec.targetVillagers === 'number' && rec.targetVillagers > 0
+            ? Math.min(200, Math.round(rec.targetVillagers))
+            : undefined,
+        tcEvents: Array.isArray(rec.tcEvents) ? (rec.tcEvents as TcEvent[]) : undefined,
+        manualGameSeconds:
+          typeof rec.manualGameSeconds === 'number' && rec.manualGameSeconds >= 0
+            ? rec.manualGameSeconds
+            : undefined,
+      };
+    });
     return {
-      ...native,
-      id: native.id || `imported-${Date.now()}-${seedIndex}`,
-      recommendedCivId: native.recommendedCivId || 'generic',
-      tags: Array.isArray(native.tags) ? native.tags : ['Imported'],
+      id: `imported-${Date.now()}-${seedIndex}`,
+      name: obj.name.trim().slice(0, 120) || 'Imported Build Order',
+      description: typeof obj.description === 'string' ? obj.description.slice(0, 300) : undefined,
+      author: typeof obj.author === 'string' ? obj.author.slice(0, 80) : undefined,
+      recommendedCivId:
+        typeof obj.recommendedCivId === 'string' ? obj.recommendedCivId : 'generic',
+      tags: Array.isArray(obj.tags)
+        ? obj.tags.filter((t): t is string => typeof t === 'string').slice(0, 8)
+        : ['Imported'],
+      steps: sanitizedSteps,
       updatedAt: new Date().toISOString(),
     };
   }
