@@ -3,7 +3,7 @@ import { GameIcon } from '@/components/GameIcon';
 import { AGE_ICON_SRC } from '@/data/icons';
 import { formatGameTime, type TeleprompterItem } from '@/engine';
 import { useTranslation } from '@/i18n';
-import { TokenText } from './TokenText';
+import { StepInstruction } from './StepInstruction';
 
 interface StepCardProps {
   item: TeleprompterItem;
@@ -47,7 +47,7 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
       >
         <Check size={12} className="shrink-0 text-emerald-400" aria-hidden="true" />
         <span className="num text-zinc-500">{formatGameTime(startGameSeconds)}</span>
-        <TokenText text={step.instruction} iconSize="xs" className="truncate text-zinc-300" />
+        <StepInstruction step={step} iconSize="xs" className="min-w-0 flex-nowrap truncate text-zinc-300" />
       </div>
     );
   }
@@ -63,7 +63,7 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
           <span className="num font-semibold text-amber-300">Step {index + 1}</span>
           <span className="num ml-auto">{formatGameTime(startGameSeconds)}</span>
         </div>
-        <TokenText text={step.instruction} className="block text-[15px] leading-snug text-zinc-50" />
+        <StepInstruction step={step} className="text-[15px] leading-snug text-zinc-50" />
         {step.note && <p className="mt-1.5 text-xs text-zinc-400">{step.note}</p>}
         <div
           className="mt-3 h-1 w-full overflow-hidden rounded-full bg-zinc-800"
@@ -94,7 +94,7 @@ export function StepCard({ item, progress = 0, locked = false, onSelectStep, cla
           {t('overlay.nextIn', { time: formatGameTime(secondsUntilStart) })}
         </span>
       </div>
-      <TokenText text={step.instruction} iconSize="xs" className="block text-zinc-200" />
+      <StepInstruction step={step} iconSize="xs" className="text-zinc-200" />
     </div>
   );
 }

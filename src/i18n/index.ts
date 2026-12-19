@@ -47,4 +47,5 @@ export function useTranslation() {
   return { t, locale, setLocale };
 }
 
+export { getLocalizedIconLabel } from './iconLabels';
 export type { TranslationKey, TranslationDict };

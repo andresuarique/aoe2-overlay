@@ -3,9 +3,11 @@ import { ArrowDown, ArrowUp, ChevronDown, Smile, Trash2 } from 'lucide-react';
 import { GameIcon } from '@/components/GameIcon';
 import { AGE_ICON_SRC, ICON_TOKENS } from '@/data/icons';
 import { formatGameTime } from '@/engine';
-import { TokenText } from '@/features/overlay/TokenText';
+import { AppSelect } from '@/components/AppSelect';
+import { StepInstruction } from '@/features/overlay/StepInstruction';
 import { useTranslation, type TranslationKey } from '@/i18n';
 import type { Age, BuildStep, ComputedStep, ResourceDistribution, TcEvent } from '@/types';
+import { ActionBuilderList } from './ActionBuilderList';
 import { IconTokenPicker } from './IconTokenPicker';
 
 interface StepEditorRowProps {
@@ -71,7 +73,6 @@ export function StepEditorRow({
     patch({ tcEvents: next.length > 0 ? next : undefined });
   };
 
-  const hasTokens = step.instruction.includes('@');
   const eventCount = step.tcEvents?.length ?? 0;
   const hasManual = step.manualGameSeconds !== undefined;
 
@@ -91,24 +92,13 @@ export function StepEditorRow({
         >
           {formatGameTime(computedStep.startGameSeconds)}
         </span>
-        <input
-          type="text"
-          value={step.instruction}
-          onChange={(e) => patch({ instruction: e.target.value })}
-          placeholder={t('editor.instructionPlaceholder')}
-          aria-label={`Step ${n} instruction`}
-          className={`${inputCls} min-w-0 flex-1 py-1.5 text-sm`}
-        />
-        <button
-          type="button"
-          onClick={() => setPickerOpen((v) => !v)}
-          aria-label={`Toggle icon picker for step ${n}`}
-          aria-expanded={pickerOpen}
-          className={`${iconBtn} flex items-center gap-1 border border-white/8 px-2 text-[11px] ${pickerOpen ? 'text-amber-300' : ''}`}
+        <div
+          className="min-w-0 flex-1 text-sm text-zinc-100"
+          aria-label={`Step ${n} preview`}
+          data-testid="step-preview"
         >
-          <Smile className="h-3.5 w-3.5" />
-          {t('editor.icons')}
-        </button>
+          <StepInstruction step={step} />
+        </div>
         <div className="flex items-center">
           <button type="button" className={iconBtn} disabled={isFirst} onClick={() => onMove(-1)} aria-label={`Move step ${n} up`}>
             <ArrowUp className="h-3.5 w-3.5" />
@@ -122,8 +112,33 @@ export function StepEditorRow({
         </div>
       </div>
 
-      {pickerOpen && (
-        <div className="mt-2">
+      <div className="mt-2.5 space-y-2 pl-9">
+        <ActionBuilderList
+          actions={step.actions ?? []}
+          stepNumber={n}
+          onChange={(actions) => patch({ actions: actions.length > 0 ? actions : undefined })}
+        />
+        <div className="flex items-center gap-2">
+          <input
+            type="text"
+            value={step.instruction}
+            onChange={(e) => patch({ instruction: e.target.value })}
+            placeholder={t('editor.customText')}
+            aria-label={`Step ${n} instruction`}
+            className={`${inputCls} min-w-0 flex-1 py-1.5 text-sm`}
+          />
+          <button
+            type="button"
+            onClick={() => setPickerOpen((v) => !v)}
+            aria-label={`Toggle icon picker for step ${n}`}
+            aria-expanded={pickerOpen}
+            className={`${iconBtn} flex items-center gap-1 border border-white/8 px-2 text-[11px] ${pickerOpen ? 'text-amber-300' : ''}`}
+          >
+            <Smile className="h-3.5 w-3.5" />
+            {t('editor.icons')}
+          </button>
+        </div>
+        {pickerOpen && (
           <IconTokenPicker
             onInsertToken={(token) => {
               const base = step.instruction;
@@ -131,13 +146,8 @@ export function StepEditorRow({
               patch({ instruction: `${base}${sep}${token} ` });
             }}
           />
-        </div>
-      )}
-      {hasTokens && (
-        <div className="mt-2 pl-9 text-sm text-zinc-300" aria-label={`Step ${n} preview`}>
-          <TokenText text={step.instruction} />
-        </div>
-      )}
+        )}
+      </div>
 
       <div className="mt-2.5 flex flex-wrap items-center gap-3 pl-9 text-[11px] text-zinc-400">
         <label className="flex items-center gap-1" title={t('editor.targetVils')}>
@@ -190,18 +200,18 @@ export function StepEditorRow({
           <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-1">
               {t('editor.age')}
-              <select
+              <AppSelect
+                size="xs"
+                className="w-32"
                 value={step.age}
-                onChange={(e) => patch({ age: e.target.value as Age })}
-                aria-label={`Step ${n} age`}
-                className={inputCls}
-              >
-                {AGES.map((age) => (
-                  <option key={age} value={age}>
-                    {t(AGE_KEYS[age])}
-                  </option>
-                ))}
-              </select>
+                onChange={(v) => patch({ age: v as Age })}
+                ariaLabel={`Step ${n} age`}
+                options={AGES.map((age) => ({
+                  value: age,
+                  label: t(AGE_KEYS[age]),
+                  iconSrc: AGE_ICON_SRC[age],
+                }))}
+              />
             </label>
             <label className="flex items-center gap-1">
               {t('editor.manualSec')}

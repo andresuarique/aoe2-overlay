@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AppSelect } from '@/components/AppSelect';
 import { BuildEditor } from '@/features/editor';
 import { OverlayView } from '@/features/overlay';
 import { SettingsPanel } from '@/features/settings';
@@ -54,19 +55,13 @@ export function StudioShell() {
             </button>
           ))}
         </nav>
-        <select
-          aria-label="Language"
-          title={t('nav.language')}
+        <AppSelect
+          ariaLabel="Language"
+          className="ml-auto w-20"
           value={locale}
-          onChange={(e) => setLocale(e.target.value as Locale)}
-          className="ml-auto rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/8 focus:outline-none focus:ring-amber-400/60"
-        >
-          {LOCALE_OPTIONS.map((opt) => (
-            <option key={opt.code} value={opt.code}>
-              {opt.short}
-            </option>
-          ))}
-        </select>
+          onChange={(v) => setLocale(v as Locale)}
+          options={LOCALE_OPTIONS.map((opt) => ({ value: opt.code, label: opt.short }))}
+        />
       </header>
       <div className="flex min-h-0 flex-1">
         <BuildLibrary onLaunchOverlay={launch} />

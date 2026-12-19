@@ -66,7 +66,7 @@ export const useBuildStore = create<BuildState>()(
         }),
     }),
     {
-      name: 'aoe2-overlay-builds-v1',
+      name: 'aoe2-overlay-builds-v2',
     },
   ),
 );

@@ -43,9 +43,8 @@ describe('BuildEditor', () => {
   it('recalculates timestamps earlier when previewing persians', () => {
     render(<BuildEditor />);
     const generic = times().map(toSeconds);
-    fireEvent.change(screen.getByLabelText('Preview civilization'), {
-      target: { value: 'persians' },
-    });
+    fireEvent.click(screen.getByRole('combobox', { name: 'Preview civilization' }));
+    fireEvent.click(screen.getByText('Persians'));
     const persians = times().map(toSeconds);
     expect(persians[persians.length - 1]).toBeLessThan(generic[generic.length - 1]);
   });

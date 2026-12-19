@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { GameIcon } from '@/components/GameIcon';
 import { ICON_TOKENS } from '@/data';
+import { getLocalizedIconLabel, useTranslation } from '@/i18n';
 
 interface TokenTextProps {
   text: string;
@@ -11,6 +12,7 @@ interface TokenTextProps {
 const TOKEN_REGEX = /(@[a-z_]+)/gi;
 
 export function TokenText({ text, className, iconSize = 'sm' }: TokenTextProps) {
+  const { locale } = useTranslation();
   const parts = text.split(TOKEN_REGEX);
 
   return (
@@ -20,14 +22,15 @@ export function TokenText({ text, className, iconSize = 'sm' }: TokenTextProps) 
           const key = part.slice(1).toLowerCase();
           const meta = ICON_TOKENS[key];
           if (meta) {
+            const label = getLocalizedIconLabel(locale, key, meta.label);
             return (
               <span
                 key={`${key}-${idx}`}
                 className={`mx-0.5 inline-flex items-center gap-1 rounded-md bg-white/[0.06] px-1.5 py-0.5 align-middle text-[0.92em] font-medium ring-1 ring-white/10 ${meta.colorClass}`}
-                title={meta.label}
+                title={label}
               >
-                <GameIcon src={meta.src} alt={meta.label} size={iconSize} />
-                <span>{meta.label}</span>
+                <GameIcon src={meta.src} alt={label} size={iconSize} />
+                <span>{label}</span>
               </span>
             );
           }
