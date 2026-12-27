@@ -45,13 +45,15 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
 
   const activeBuild = builds.find((b) => b.id === selectedBuildId) ?? builds[0];
   const activeCiv = getCivilizationById(overlay.selectedCivId);
+  const gameSpeedRef = useRef(gameSpeed);
+  gameSpeedRef.current = gameSpeed;
 
   useEffect(() => {
     if (!isRunning) return;
     let last = performance.now();
     const id = setInterval(() => {
       const now = performance.now();
-      tick((now - last) / 1000);
+      tick((now - last) / 1000, gameSpeedRef.current);
       last = now;
     }, TICK_MS);
     return () => clearInterval(id);
@@ -61,7 +63,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
     () => computeBuildTimeline(activeBuild?.steps ?? [], activeCiv),
     [activeBuild, activeCiv],
   );
-  const gameSeconds = realToGameSeconds(overlay.realElapsedSeconds, gameSpeed, overlay.manualOffsetSeconds);
+  const gameSeconds = realToGameSeconds(overlay.gameElapsedSeconds, 1, overlay.manualOffsetSeconds);
   const teleprompter = getTeleprompterState(
     computedSteps,
     gameSeconds,
@@ -85,7 +87,7 @@ export function OverlayView({ onOpenStudio }: OverlayViewProps) {
     return () => window.removeEventListener('storage', syncFromStorage);
   }, []);
 
-  const jumpTo = (index: number) => overlay.jumpToStep(index, computedSteps, gameSpeed);
+  const jumpTo = (index: number) => overlay.jumpToStep(index, computedSteps);
   const cycleWindow = () => {
     const next = (nextStepsCount + 1) % 4;
     settings.setNextStepsCount(next);

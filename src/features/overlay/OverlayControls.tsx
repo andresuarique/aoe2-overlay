@@ -19,7 +19,7 @@ import { AppSelect } from '@/components/AppSelect';
 import { CIVILIZATIONS } from '@/data';
 import { formatGameTime } from '@/engine';
 import { useTranslation } from '@/i18n';
-import { GAME_SPEED_PRESETS } from '@/types';
+import { formatGameSpeed, GAME_SPEED_PRESETS } from '@/types';
 
 interface OverlayControlsProps {
   gameSeconds: number;
@@ -154,14 +154,19 @@ export function OverlayControls(props: OverlayControlsProps) {
           />
           <AppSelect
             size="xs"
-            className="w-16"
+            className="w-[4.5rem]"
             ariaLabel="Game speed"
             value={String(props.gameSpeed)}
             onChange={(v) => props.onSpeedChange(Number(v))}
-            options={GAME_SPEED_PRESETS.map((preset) => ({
-              value: String(preset.value),
-              label: `${preset.value.toFixed(1)}x`,
-            }))}
+            options={[
+              ...GAME_SPEED_PRESETS.map((preset) => ({
+                value: String(preset.value),
+                label: formatGameSpeed(preset.value),
+              })),
+              ...(GAME_SPEED_PRESETS.some((p) => p.value === props.gameSpeed)
+                ? []
+                : [{ value: String(props.gameSpeed), label: formatGameSpeed(props.gameSpeed) }]),
+            ]}
           />
           <div className="inline-flex items-center rounded bg-white/5 ring-1 ring-white/10">
             <button

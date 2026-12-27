@@ -45,6 +45,6 @@ describe('SettingsPanel', () => {
     const state = useSettingsStore.getState();
     expect(state.prevStepsCount).toBe(1);
     expect(state.nextStepsCount).toBe(1);
-    expect(state.gameSpeed).toBe(1.7);
+    expect(state.gameSpeed).toBe(1.66);
   });
 });

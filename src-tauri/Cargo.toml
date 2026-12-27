@@ -1,6 +1,6 @@
 [package]
 name = "aoe2-overlay"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lightweight AoE2:DE build order teleprompter overlay and visual editor"
 authors = ["andresuarique"]
 edition = "2021"

@@ -19,13 +19,12 @@ export function normalizeShortcut(event: KeyboardEvent): string {
 }
 
 function dispatchHotkeyAction(action: keyof HotkeyBindings, steps: ComputedStep[]): boolean {
-  const { gameSpeed } = useSettingsStore.getState();
   const overlay = useOverlayStore.getState();
 
   const activeIndex = () =>
     getTeleprompterState(
       steps,
-      realToGameSeconds(overlay.realElapsedSeconds, gameSpeed, overlay.manualOffsetSeconds),
+      realToGameSeconds(overlay.gameElapsedSeconds, 1, overlay.manualOffsetSeconds),
       0,
       0,
       getCivilizationById(overlay.selectedCivId),
@@ -36,10 +35,10 @@ function dispatchHotkeyAction(action: keyof HotkeyBindings, steps: ComputedStep[
       overlay.toggleRunning();
       return true;
     case 'nextStep':
-      overlay.jumpToStep(activeIndex() + 1, steps, gameSpeed);
+      overlay.jumpToStep(activeIndex() + 1, steps);
       return true;
     case 'prevStep':
-      overlay.jumpToStep(activeIndex() - 1, steps, gameSpeed);
+      overlay.jumpToStep(activeIndex() - 1, steps);
       return true;
     case 'nudgeForward':
       overlay.nudgeGameSeconds(5);

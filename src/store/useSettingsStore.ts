@@ -32,7 +32,8 @@ export const useSettingsStore = create<SettingsState>()(
       setLocale: (locale) => set({ locale }),
       setPrevStepsCount: (count) => set({ prevStepsCount: clamp(Math.round(count), 0, 5) }),
       setNextStepsCount: (count) => set({ nextStepsCount: clamp(Math.round(count), 0, 5) }),
-      setGameSpeed: (speed) => set({ gameSpeed: clamp(Number(speed) || 1.7, 0.5, 4.0) }),
+      setGameSpeed: (speed) =>
+        set({ gameSpeed: clamp(Math.round((Number(speed) || DEFAULT_SETTINGS.gameSpeed) * 100) / 100, 0.5, 4.0) }),
       setLayout: (layout) => set({ layout }),
       setOpacity: (opacity) => set({ opacity: clamp(opacity, 0.25, 1.0) }),
       setScale: (scale) => set({ scale: clamp(Math.round(scale * 100) / 100, 0.7, 1.4) }),
@@ -47,6 +48,15 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'aoe2-overlay-settings-v1',
+      version: 2,
+      migrate: (persistedState, version) => {
+        const state = persistedState as Partial<OverlaySettings> | undefined;
+        if (!state) return state;
+        if (version < 2 && state.gameSpeed === 1.7) {
+          return { ...state, gameSpeed: DEFAULT_SETTINGS.gameSpeed };
+        }
+        return state;
+      },
     },
   ),
 );
