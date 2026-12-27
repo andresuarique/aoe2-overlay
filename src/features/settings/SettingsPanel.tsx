@@ -1,7 +1,7 @@
 import { AppSelect } from '@/components/AppSelect';
 import { LOCALE_OPTIONS, useTranslation, type TranslationKey } from '@/i18n';
 import { useSettingsStore } from '@/store';
-import { GAME_SPEED_PRESETS, type HotkeyBindings, type OverlayLayout } from '@/types';
+import { formatGameSpeed, GAME_SPEED_PRESETS, type HotkeyBindings, type OverlayLayout } from '@/types';
 
 const LAYOUTS: { id: OverlayLayout; labelKey: TranslationKey }[] = [
   { id: 'vertical-teleprompter', labelKey: 'settings.layoutVertical' },
@@ -119,6 +119,7 @@ export function SettingsPanel() {
               <button
                 key={preset.value}
                 type="button"
+                title={preset.label}
                 aria-pressed={s.gameSpeed === preset.value}
                 onClick={() => s.setGameSpeed(preset.value)}
                 className={`rounded border px-2 py-1 text-xs tabular-nums ${
@@ -127,7 +128,7 @@ export function SettingsPanel() {
                     : 'border-zinc-700 text-zinc-300 hover:border-zinc-500'
                 }`}
               >
-                {preset.value.toFixed(1)}x
+                {formatGameSpeed(preset.value)}
               </button>
             ))}
           </div>
@@ -136,7 +137,7 @@ export function SettingsPanel() {
               type="number"
               min={0.5}
               max={4}
-              step={0.1}
+              step={0.01}
               aria-label={t('settings.customSpeed')}
               className={`${inputCls} w-20`}
               value={s.gameSpeed}

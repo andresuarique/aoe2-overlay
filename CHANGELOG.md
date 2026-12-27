@@ -6,6 +6,11 @@ All notable changes to `aoe2-overlay` will be documented in this file.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-26
+- **Calibrated AoE2:DE Real Game Speed (`1.66x`):** Adjusted default Normal speed from nominal `1.7x` to `1.66x` to better match real-world AoE2:DE match pacing (with automatic settings migration from `1.7` to `1.66`, while keeping `1.7x` available as a preset).
+- **Fine-Grained Speed Tuning & Custom Speed Display:** Changed Settings custom speed input to `0.01` increments and updated the overlay speed selector to display custom speed values accurately.
+- **Smooth Mid-Match Speed Changes:** Updated the timer engine store to accumulate game elapsed time incrementally per tick so changing game speed mid-match adjusts the pace smoothly without jumping the clock.
+
 ## [0.1.0] - 2026-12-19
 - **Security Hardening, Polish & Credits:** Enabled strict Tauri CSP (`default-src 'self'`), disabled `withGlobalTauri`, split Studio/Overlay capabilities, added JSON import size/schema validation, scoped gameplay global shortcuts to only stay active while the overlay is visible, added `focus_studio_window`, replaced the final native `<select>` in Settings with `AppSelect`, and updated `README.md` / `CHANGELOG.md` with full credits.
 - **Ultra-Compact Mode & Quick Scale Controls:** Added an icons-only Ultra-Compact mode (`268px` width, single-row controls, hides redundant icon labels & notes) plus live `-` / `+` scale buttons (`70%–140%`) directly in the overlay with automatic window resizing.
